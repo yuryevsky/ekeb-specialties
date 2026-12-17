@@ -1,0 +1,3846 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EKEB SPECIALTIES — Справочник специальностей</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ================= БАЗОВЫЕ ПЕРЕМЕННЫЕ: ИЗУМРУД (ТЁМНАЯ ПО УМОЛЧАНИЮ) ================= */
+        :root {
+            --bg-main: #030906;
+            --text-primary: #f2fbf6;
+            --text-secondary: rgba(214, 240, 226, 0.7);
+            --accent-primary: #10b981;
+            --accent-light: #34d399;
+            --accent-ink: #022c22;
+
+            --canvas-grad-1: rgba(5, 150, 105, 0.16);
+            --canvas-grad-2: rgba(4, 120, 87, 0.15);
+            --grid-line: rgba(167, 243, 208, 0.045);
+            --ring-border: rgba(52, 211, 153, 0.12);
+            --ring-dot: rgba(52, 211, 153, 0.45);
+            --blob-1-grad: linear-gradient(135deg, #059669, #065f46);
+            --blob-2-grad: linear-gradient(135deg, #10b981, #047857);
+            --blob-3-grad: radial-gradient(circle, rgba(16, 185, 129, 0.52), rgba(6, 78, 59, 0.15));
+            --hero-grad: linear-gradient(to right, #ffffff, #bbf7d0, #34d399);
+
+            --header-bg: rgba(8, 22, 16, 0.52);
+            --header-border: rgba(167, 243, 208, 0.24);
+            --chip-border: rgba(167, 243, 208, 0.24);
+            --chip-hover-bg: rgba(16, 185, 129, 0.15);
+            --code-color: #bbf7d0;
+            --qual-color: #6ee7b7;
+            --footer-color: #bbf7d0;
+
+            --liquid-surface: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.11) 0%,
+                rgba(16, 185, 129, 0.03) 50%,
+                rgba(5, 150, 105, 0.07) 100%
+            );
+            --liquid-surface-hover: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.19) 0%,
+                rgba(16, 185, 129, 0.08) 50%,
+                rgba(52, 211, 153, 0.14) 100%
+            );
+            --liquid-border: rgba(167, 243, 208, 0.24);
+            --liquid-rim:
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.52),
+                inset 1.5px 0 2px rgba(255, 255, 255, 0.2),
+                inset 0 -1.5px 2px rgba(16, 185, 129, 0.28),
+                inset -1px 0 2px rgba(16, 185, 129, 0.16);
+            --liquid-shadow:
+                0 22px 46px -12px rgba(0, 0, 0, 0.72),
+                0 4px 16px rgba(0, 0, 0, 0.42);
+
+            --popup-bg: linear-gradient(
+                155deg,
+                rgba(7, 22, 16, 0.58) 0%,
+                rgba(5, 18, 13, 0.48) 50%,
+                rgba(3, 14, 10, 0.66) 100%
+            );
+            --popup-backdrop: url(#liquidLensFilter) blur(9px) saturate(145%) brightness(0.88);
+            --popup-border: rgba(210, 252, 233, 0.48);
+            --popup-rim:
+                inset 0 2px 3px rgba(255, 255, 255, 0.78),
+                inset 2px 0 3px rgba(255, 255, 255, 0.34),
+                inset 0 -3px 5px rgba(4, 120, 87, 0.48),
+                inset -2px 0 4px rgba(16, 185, 129, 0.34);
+            --popup-shadow:
+                0 30px 64px rgba(0, 0, 0, 0.78),
+                0 10px 26px rgba(0, 0, 0, 0.52);
+            --popup-inner-bg: rgba(4, 15, 11, 0.5);
+            --popup-text-shadow: 0 1px 8px rgba(0, 0, 0, 0.78);
+            --menu-bg: linear-gradient(
+                160deg,
+                rgba(8, 25, 18, 0.8) 0%,
+                rgba(4, 16, 12, 0.88) 100%
+            );
+            --menu-backdrop: url(#liquidLensFilter) blur(14px) saturate(150%) brightness(0.84);
+        }
+
+        /* ================= СХЕМА: БУРГУНДИ (ТЁМНАЯ) ================= */
+        body[data-palette="burgundy"] {
+            --bg-main: #0c0406;
+            --text-primary: #fff1f2;
+            --text-secondary: rgba(254, 205, 211, 0.72);
+            --accent-primary: #e11d48;
+            --accent-light: #fb7185;
+            --accent-ink: #2b0610;
+
+            --canvas-grad-1: rgba(190, 18, 60, 0.18);
+            --canvas-grad-2: rgba(136, 19, 55, 0.16);
+            --grid-line: rgba(254, 205, 211, 0.045);
+            --ring-border: rgba(251, 113, 133, 0.13);
+            --ring-dot: rgba(251, 113, 133, 0.48);
+            --blob-1-grad: linear-gradient(135deg, #be123c, #881337);
+            --blob-2-grad: linear-gradient(135deg, #e11d48, #9f1239);
+            --blob-3-grad: radial-gradient(circle, rgba(225, 29, 72, 0.45), rgba(136, 19, 55, 0.15));
+            --hero-grad: linear-gradient(to right, #ffffff, #fecdd3, #fb7185);
+
+            --header-bg: rgba(24, 7, 12, 0.56);
+            --header-border: rgba(254, 205, 211, 0.24);
+            --chip-border: rgba(254, 205, 211, 0.24);
+            --chip-hover-bg: rgba(225, 29, 72, 0.16);
+            --code-color: #fecdd3;
+            --qual-color: #fda4af;
+            --footer-color: #fecdd3;
+
+            --liquid-surface: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.11) 0%,
+                rgba(225, 29, 72, 0.04) 50%,
+                rgba(159, 18, 57, 0.08) 100%
+            );
+            --liquid-surface-hover: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.19) 0%,
+                rgba(225, 29, 72, 0.09) 50%,
+                rgba(251, 113, 133, 0.14) 100%
+            );
+            --liquid-border: rgba(254, 205, 211, 0.24);
+            --liquid-rim:
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.5),
+                inset 1.5px 0 2px rgba(255, 255, 255, 0.2),
+                inset 0 -1.5px 2px rgba(225, 29, 72, 0.3),
+                inset -1px 0 2px rgba(251, 113, 133, 0.16);
+
+            --popup-bg: linear-gradient(
+                155deg,
+                rgba(26, 7, 12, 0.62) 0%,
+                rgba(19, 5, 9, 0.52) 50%,
+                rgba(14, 3, 7, 0.7) 100%
+            );
+            --popup-border: rgba(254, 205, 211, 0.46);
+            --popup-rim:
+                inset 0 2px 3px rgba(255, 255, 255, 0.75),
+                inset 2px 0 3px rgba(255, 255, 255, 0.32),
+                inset 0 -3px 5px rgba(159, 18, 57, 0.5),
+                inset -2px 0 4px rgba(225, 29, 72, 0.34);
+            --popup-inner-bg: rgba(16, 4, 8, 0.54);
+            --menu-bg: linear-gradient(
+                160deg,
+                rgba(28, 8, 14, 0.84) 0%,
+                rgba(15, 4, 7, 0.9) 100%
+            );
+        }
+
+        /* ================= СХЕМА: АКВА СПЛЕШ (ТЁМНАЯ) ================= */
+        body[data-palette="aqua"] {
+            --bg-main: #03090b;
+            --text-primary: #f0fdfa;
+            --text-secondary: rgba(190, 242, 236, 0.72);
+            --accent-primary: #14b8a6;
+            --accent-light: #2dd4bf;
+            --accent-ink: #042f2e;
+
+            --canvas-grad-1: rgba(13, 148, 136, 0.17);
+            --canvas-grad-2: rgba(15, 118, 110, 0.16);
+            --grid-line: rgba(153, 246, 228, 0.045);
+            --ring-border: rgba(45, 212, 191, 0.13);
+            --ring-dot: rgba(45, 212, 191, 0.48);
+            --blob-1-grad: linear-gradient(135deg, #0d9488, #115e59);
+            --blob-2-grad: linear-gradient(135deg, #14b8a6, #0f766e);
+            --blob-3-grad: radial-gradient(circle, rgba(20, 184, 166, 0.48), rgba(17, 94, 89, 0.15));
+            --hero-grad: linear-gradient(to right, #ffffff, #99f6e4, #2dd4bf);
+
+            --header-bg: rgba(6, 22, 24, 0.54);
+            --header-border: rgba(153, 246, 228, 0.24);
+            --chip-border: rgba(153, 246, 228, 0.24);
+            --chip-hover-bg: rgba(20, 184, 166, 0.15);
+            --code-color: #99f6e4;
+            --qual-color: #5eead4;
+            --footer-color: #99f6e4;
+
+            --liquid-surface: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.11) 0%,
+                rgba(20, 184, 166, 0.03) 50%,
+                rgba(13, 148, 136, 0.08) 100%
+            );
+            --liquid-surface-hover: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.19) 0%,
+                rgba(20, 184, 166, 0.08) 50%,
+                rgba(45, 212, 191, 0.14) 100%
+            );
+            --liquid-border: rgba(153, 246, 228, 0.24);
+            --liquid-rim:
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.52),
+                inset 1.5px 0 2px rgba(255, 255, 255, 0.2),
+                inset 0 -1.5px 2px rgba(20, 184, 166, 0.28),
+                inset -1px 0 2px rgba(45, 212, 191, 0.16);
+
+            --popup-bg: linear-gradient(
+                155deg,
+                rgba(6, 21, 23, 0.6) 0%,
+                rgba(4, 16, 18, 0.5) 50%,
+                rgba(3, 12, 14, 0.68) 100%
+            );
+            --popup-border: rgba(153, 246, 228, 0.48);
+            --popup-rim:
+                inset 0 2px 3px rgba(255, 255, 255, 0.78),
+                inset 2px 0 3px rgba(255, 255, 255, 0.34),
+                inset 0 -3px 5px rgba(15, 118, 110, 0.48),
+                inset -2px 0 4px rgba(20, 184, 166, 0.34);
+            --popup-inner-bg: rgba(4, 15, 17, 0.52);
+            --menu-bg: linear-gradient(
+                160deg,
+                rgba(7, 24, 27, 0.82) 0%,
+                rgba(4, 15, 17, 0.88) 100%
+            );
+        }
+
+        /* ================= СВЕТЛАЯ ТЕМА — ИЗУМРУД (ПАСТЕЛЬНЫЙ ЗЕЛЁНЫЙ, КАК IPHONE 17) ================= */
+        body.light-theme {
+            --bg-main: #e6efe9;
+            --text-primary: #14281d;
+            --text-secondary: rgba(26, 54, 39, 0.72);
+            --accent-primary: #2f7d57;
+            --accent-light: #3f966b;
+            --accent-ink: #ffffff;
+
+            --canvas-grad-1: rgba(154, 198, 173, 0.38);
+            --canvas-grad-2: rgba(132, 182, 154, 0.34);
+            --grid-line: rgba(47, 125, 87, 0.06);
+            --ring-border: rgba(47, 125, 87, 0.13);
+            --blob-1-grad: linear-gradient(135deg, #9bc7ae, #b7dbc7);
+            --blob-2-grad: linear-gradient(135deg, #a8d1b9, #86b89c);
+            --blob-3-grad: radial-gradient(circle, rgba(145, 191, 165, 0.55), rgba(197, 224, 209, 0.2));
+            --hero-grad: linear-gradient(to right, #14281d, #2b6e4e, #3f8f68);
+
+            --header-bg: rgba(235, 245, 239, 0.74);
+            --header-border: rgba(255, 255, 255, 0.86);
+            --chip-border: rgba(255, 255, 255, 0.9);
+            --code-color: #266948;
+            --qual-color: #2f7d57;
+            --footer-color: #2f7d57;
+
+            --liquid-surface: linear-gradient(
+                135deg,
+                rgba(246, 251, 248, 0.78) 0%,
+                rgba(224, 238, 229, 0.6) 55%,
+                rgba(202, 226, 211, 0.54) 100%
+            );
+            --liquid-surface-hover: linear-gradient(
+                135deg,
+                rgba(252, 255, 253, 0.92) 0%,
+                rgba(232, 244, 236, 0.74) 55%,
+                rgba(206, 230, 215, 0.66) 100%
+            );
+            --liquid-border: rgba(255, 255, 255, 0.88);
+            --liquid-rim:
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+                inset 1px 0 2px rgba(255, 255, 255, 0.7),
+                inset 0 -1.5px 2px rgba(47, 125, 87, 0.16);
+            --liquid-shadow:
+                0 16px 36px -12px rgba(20, 48, 34, 0.12),
+                0 4px 12px rgba(20, 48, 34, 0.05);
+
+            --popup-bg: linear-gradient(
+                155deg,
+                rgba(235, 246, 239, 0.78) 0%,
+                rgba(218, 235, 224, 0.7) 55%,
+                rgba(203, 225, 211, 0.8) 100%
+            );
+            --popup-backdrop: url(#liquidLensFilter) blur(9px) saturate(125%) brightness(0.97);
+            --popup-border: rgba(255, 255, 255, 0.92);
+            --popup-rim:
+                inset 0 2px 3px rgba(255, 255, 255, 0.95),
+                inset 1.5px 0 2px rgba(255, 255, 255, 0.8),
+                inset 0 -2px 4px rgba(47, 125, 87, 0.18);
+            --popup-shadow:
+                0 24px 50px rgba(20, 48, 34, 0.16),
+                0 8px 18px rgba(20, 48, 34, 0.07);
+            --popup-inner-bg: rgba(255, 255, 255, 0.58);
+            --popup-text-shadow: none;
+            --menu-bg: linear-gradient(
+                160deg,
+                rgba(232, 244, 237, 0.9) 0%,
+                rgba(213, 231, 220, 0.95) 100%
+            );
+            --menu-backdrop: url(#liquidLensFilter) blur(14px) saturate(125%) brightness(0.96);
+        }
+
+        /* ================= СВЕТЛАЯ ТЕМА — БУРГУНДИ (МЯГКИЙ ПУДРОВО-ВИННЫЙ) ================= */
+        body.light-theme[data-palette="burgundy"] {
+            --bg-main: #f4e8eb;
+            --text-primary: #2b0d14;
+            --text-secondary: rgba(68, 22, 34, 0.72);
+            --accent-primary: #9f2b47;
+            --accent-light: #b83b59;
+            --accent-ink: #ffffff;
+
+            --canvas-grad-1: rgba(214, 152, 168, 0.34);
+            --canvas-grad-2: rgba(196, 132, 150, 0.3);
+            --grid-line: rgba(159, 43, 71, 0.06);
+            --ring-border: rgba(159, 43, 71, 0.13);
+            --blob-1-grad: linear-gradient(135deg, #dfb0bc, #ecc8d1);
+            --blob-2-grad: linear-gradient(135deg, #e5b8c3, #cf9aa8);
+            --blob-3-grad: radial-gradient(circle, rgba(214, 152, 168, 0.48), rgba(244, 232, 235, 0.2));
+            --hero-grad: linear-gradient(to right, #2b0d14, #7c1f36, #9f2b47);
+
+            --header-bg: rgba(247, 236, 239, 0.76);
+            --code-color: #7c1f36;
+            --qual-color: #9f2b47;
+            --footer-color: #9f2b47;
+
+            --liquid-surface: linear-gradient(
+                135deg,
+                rgba(253, 248, 249, 0.8) 0%,
+                rgba(241, 223, 228, 0.62) 55%,
+                rgba(229, 204, 211, 0.56) 100%
+            );
+            --liquid-surface-hover: linear-gradient(
+                135deg,
+                rgba(255, 252, 253, 0.92) 0%,
+                rgba(246, 230, 235, 0.76) 55%,
+                rgba(235, 212, 219, 0.68) 100%
+            );
+            --liquid-rim:
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+                inset 1px 0 2px rgba(255, 255, 255, 0.7),
+                inset 0 -1.5px 2px rgba(159, 43, 71, 0.16);
+            --liquid-shadow:
+                0 16px 36px -12px rgba(43, 13, 20, 0.12),
+                0 4px 12px rgba(43, 13, 20, 0.05);
+
+            --popup-bg: linear-gradient(
+                155deg,
+                rgba(248, 237, 240, 0.8) 0%,
+                rgba(235, 216, 221, 0.72) 55%,
+                rgba(225, 200, 207, 0.82) 100%
+            );
+            --popup-rim:
+                inset 0 2px 3px rgba(255, 255, 255, 0.95),
+                inset 1.5px 0 2px rgba(255, 255, 255, 0.8),
+                inset 0 -2px 4px rgba(159, 43, 71, 0.18);
+            --popup-shadow:
+                0 24px 50px rgba(43, 13, 20, 0.16),
+                0 8px 18px rgba(43, 13, 20, 0.07);
+            --menu-bg: linear-gradient(
+                160deg,
+                rgba(247, 236, 239, 0.92) 0%,
+                rgba(233, 212, 218, 0.96) 100%
+            );
+        }
+
+        /* ================= СВЕТЛАЯ ТЕМА — АКВА СПЛЕШ (МЯГКИЙ ПАСТЕЛЬНО-АКВА) ================= */
+        body.light-theme[data-palette="aqua"] {
+            --bg-main: #e3f1ef;
+            --text-primary: #102927;
+            --text-secondary: rgba(20, 56, 53, 0.72);
+            --accent-primary: #258980;
+            --accent-light: #35a399;
+            --accent-ink: #ffffff;
+
+            --canvas-grad-1: rgba(136, 198, 191, 0.36);
+            --canvas-grad-2: rgba(118, 184, 177, 0.32);
+            --grid-line: rgba(37, 137, 128, 0.06);
+            --ring-border: rgba(37, 137, 128, 0.13);
+            --blob-1-grad: linear-gradient(135deg, #96cdc7, #b7dfd9);
+            --blob-2-grad: linear-gradient(135deg, #a2d4ce, #80bfb8);
+            --blob-3-grad: radial-gradient(circle, rgba(136, 198, 191, 0.52), rgba(227, 241, 239, 0.2));
+            --hero-grad: linear-gradient(to right, #102927, #1f726a, #2d968d);
+
+            --header-bg: rgba(232, 245, 243, 0.76);
+            --code-color: #1f726a;
+            --qual-color: #258980;
+            --footer-color: #258980;
+
+            --liquid-surface: linear-gradient(
+                135deg,
+                rgba(246, 252, 251, 0.8) 0%,
+                rgba(219, 239, 236, 0.62) 55%,
+                rgba(198, 228, 224, 0.56) 100%
+            );
+            --liquid-surface-hover: linear-gradient(
+                135deg,
+                rgba(252, 255, 254, 0.92) 0%,
+                rgba(229, 244, 241, 0.76) 55%,
+                rgba(204, 232, 228, 0.68) 100%
+            );
+            --liquid-rim:
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+                inset 1px 0 2px rgba(255, 255, 255, 0.7),
+                inset 0 -1.5px 2px rgba(37, 137, 128, 0.16);
+            --liquid-shadow:
+                0 16px 36px -12px rgba(16, 41, 39, 0.12),
+                0 4px 12px rgba(16, 41, 39, 0.05);
+
+            --popup-bg: linear-gradient(
+                155deg,
+                rgba(233, 246, 244, 0.8) 0%,
+                rgba(214, 236, 233, 0.72) 55%,
+                rgba(197, 226, 222, 0.82) 100%
+            );
+            --popup-rim:
+                inset 0 2px 3px rgba(255, 255, 255, 0.95),
+                inset 1.5px 0 2px rgba(255, 255, 255, 0.8),
+                inset 0 -2px 4px rgba(37, 137, 128, 0.18);
+            --popup-shadow:
+                0 24px 50px rgba(16, 41, 39, 0.16),
+                0 8px 18px rgba(16, 41, 39, 0.07);
+            --menu-bg: linear-gradient(
+                160deg,
+                rgba(231, 245, 243, 0.92) 0%,
+                rgba(211, 234, 231, 0.96) 100%
+            );
+        }
+
+        /* ================= МАТОВЫЙ РЕЖИМ ВСПЛЫВАЮЩИХ ОКОН (БЕЗ ЛИНЗЫ) ================= */
+        body.popup-frosted {
+            --popup-backdrop: blur(36px) saturate(205%) contrast(105%);
+            --popup-shadow:
+                0 32px 68px rgba(0, 0, 0, 0.82),
+                0 12px 28px rgba(0, 0, 0, 0.55);
+            --popup-text-shadow: none;
+            --menu-backdrop: blur(36px) saturate(200%);
+        }
+
+        body.light-theme.popup-frosted {
+            --popup-backdrop: blur(36px) saturate(140%);
+            --menu-backdrop: blur(36px) saturate(140%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            transition: background-color 0.4s ease, color 0.35s ease;
+        }
+
+        /* ================= ПРИГЛУШЁННЫЙ ФОН С ДЕКОРАТИВНЫМИ ЭЛЕМЕНТАМИ ================= */
+        .liquid-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 18% 15%, var(--canvas-grad-1), transparent 55%),
+                radial-gradient(circle at 82% 85%, var(--canvas-grad-2), transparent 55%);
+        }
+
+        .ambient-grid {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 88%);
+            -webkit-mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 88%);
+        }
+
+        .ambient-ring {
+            position: fixed;
+            border-radius: 50%;
+            border: 1px solid var(--ring-border);
+            pointer-events: none;
+        }
+
+        .ring-1 {
+            width: 560px;
+            height: 560px;
+            top: 12%;
+            right: -140px;
+            animation: slowSpin 55s linear infinite;
+        }
+
+        .ring-1::after {
+            content: "";
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--ring-dot);
+            top: 48px;
+            left: 82%;
+        }
+
+        .ring-2 {
+            width: 420px;
+            height: 420px;
+            bottom: 8%;
+            left: -110px;
+            border-style: dashed;
+            animation: slowSpinReverse 70s linear infinite;
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes slowSpinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        .liquid-blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.35;
+            will-change: transform, border-radius;
+        }
+
+        .blob-1 {
+            width: 520px;
+            height: 520px;
+            top: -120px;
+            left: -90px;
+            background: var(--blob-1-grad);
+            animation: liquidMorph1 18s ease-in-out infinite alternate;
+        }
+
+        .blob-2 {
+            width: 480px;
+            height: 480px;
+            bottom: -110px;
+            right: -80px;
+            background: var(--blob-2-grad);
+            animation: liquidMorph2 21s ease-in-out infinite alternate;
+        }
+
+        .blob-3 {
+            width: 400px;
+            height: 400px;
+            top: 38%;
+            left: 35%;
+            background: var(--blob-3-grad);
+            animation: liquidMorph3 24s ease-in-out infinite alternate;
+        }
+
+        @keyframes liquidMorph1 {
+            0%   { transform: translate(0, 0) rotate(0deg) scale(1); border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
+            50%  { transform: translate(95px, 60px) rotate(55deg) scale(1.1); border-radius: 65% 35% 40% 60% / 60% 30% 70% 40%; }
+            100% { transform: translate(35px, 120px) rotate(110deg) scale(0.95); border-radius: 35% 65% 55% 45% / 35% 60% 40% 65%; }
+        }
+
+        @keyframes liquidMorph2 {
+            0%   { transform: translate(0, 0) rotate(0deg) scale(1); border-radius: 58% 42% 35% 65% / 55% 60% 40% 45%; }
+            50%  { transform: translate(-100px, -70px) rotate(-50deg) scale(1.12); border-radius: 40% 60% 65% 35% / 40% 35% 65% 60%; }
+            100% { transform: translate(-45px, -130px) rotate(-100deg) scale(1.02); border-radius: 62% 38% 48% 52% / 58% 42% 58% 42%; }
+        }
+
+        @keyframes liquidMorph3 {
+            0%   { transform: translate(-50px, -35px) scale(0.92); border-radius: 50%; }
+            50%  { transform: translate(110px, 50px) scale(1.14); border-radius: 68% 32% 45% 55% / 42% 64% 36% 58%; }
+            100% { transform: translate(-80px, 80px) scale(1.04); border-radius: 38% 62% 60% 40% / 55% 38% 62% 45%; }
+        }
+
+        /* ================= ПЛАВАЮЩАЯ СТЕКЛЯННАЯ ШАПКА ================= */
+        header {
+            background: var(--header-bg);
+            backdrop-filter: blur(22px) saturate(190%) contrast(106%);
+            -webkit-backdrop-filter: blur(22px) saturate(190%) contrast(106%);
+            border-bottom: 1px solid var(--header-border);
+            box-shadow:
+                inset 0 -1px 0 rgba(255, 255, 255, 0.16),
+                inset 0 1px 1px rgba(255, 255, 255, 0.3),
+                0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 13px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 60;
+        }
+
+        body.light-theme header {
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.9),
+                0 8px 24px rgba(20, 48, 34, 0.06);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 19px;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .logo-accent {
+            color: var(--accent-light);
+        }
+
+        body.light-theme .logo-accent {
+            color: var(--accent-primary);
+        }
+
+        .logo-badge {
+            width: 42px;
+            height: 42px;
+            background: #ffffff;
+            border-radius: 13px;
+            padding: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .admin-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.14);
+            color: var(--accent-light);
+            border: 1px solid var(--liquid-border);
+        }
+        body.light-theme .admin-pill {
+            color: var(--accent-primary);
+            background: rgba(255, 255, 255, 0.78);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        /* ================= ЖИДКИЕ СТЕКЛЯННЫЕ КНОПКИ ================= */
+        .btn {
+            border: none;
+            height: 39px;
+            padding: 0 16px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            font-family: inherit;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-light), var(--accent-primary));
+            color: var(--accent-ink);
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow:
+                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.75),
+                0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        .btn-menu {
+            background: var(--liquid-surface);
+            backdrop-filter: blur(20px) saturate(190%);
+            -webkit-backdrop-filter: blur(20px) saturate(190%);
+            color: var(--text-primary);
+            border: 1px solid var(--liquid-border);
+            box-shadow: var(--liquid-rim), 0 6px 18px rgba(0, 0, 0, 0.26);
+        }
+        .btn-menu:hover, .btn-menu.open {
+            background: var(--liquid-surface-hover);
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .menu-badge-dot {
+            background: #fbbf24;
+            color: #1c1917;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 99px;
+            display: none;
+        }
+        .menu-badge-dot.visible {
+            display: inline-block;
+        }
+
+        /* ================= ПЛАВУЧИЕ ВСПЛЫВАЮЩИЕ ОКНА И ЧИТАЕМОЕ МЕНЮ ================= */
+        .popup-liquid {
+            background: var(--popup-bg);
+            backdrop-filter: var(--popup-backdrop);
+            -webkit-backdrop-filter: blur(28px) saturate(205%);
+            border: 1.5px solid var(--popup-border);
+            box-shadow: var(--popup-rim), var(--popup-shadow);
+            text-shadow: var(--popup-text-shadow);
+        }
+
+        .menu-liquid {
+            background: var(--menu-bg);
+            backdrop-filter: var(--menu-backdrop);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            border: 1.5px solid var(--popup-border);
+            box-shadow: var(--popup-rim), var(--popup-shadow);
+        }
+
+        @keyframes floatHover {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: 288px;
+            border-radius: 28px;
+            padding: 13px;
+            z-index: 90;
+            animation: liquidPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+
+        .dropdown-menu.open {
+            display: block;
+        }
+
+        @keyframes liquidPop {
+            from { opacity: 0; transform: translateY(-10px) scale(0.93); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .menu-section-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            padding: 5px 10px 3px;
+        }
+
+        .lang-segmented, .mode-segmented, .palette-segmented {
+            display: grid;
+            gap: 4px;
+            background: var(--popup-inner-bg);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 4px;
+            border-radius: 15px;
+            margin: 4px 4px 8px;
+        }
+
+        .lang-segmented { grid-template-columns: repeat(3, 1fr); }
+        .mode-segmented { grid-template-columns: repeat(2, 1fr); }
+        .palette-segmented { grid-template-columns: repeat(3, 1fr); }
+
+        body.light-theme .lang-segmented,
+        body.light-theme .mode-segmented,
+        body.light-theme .palette-segmented {
+            border-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .lang-btn, .mode-btn, .palette-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 6px 5px;
+            border-radius: 11px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .lang-btn:hover, .mode-btn:hover, .palette-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .lang-btn.active, .mode-btn.active, .palette-btn.active {
+            background: linear-gradient(135deg, var(--accent-light), var(--accent-primary));
+            color: var(--accent-ink);
+            text-shadow: none;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75), 0 3px 10px rgba(0, 0, 0, 0.22);
+        }
+
+        .swatch-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .menu-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.16);
+            margin: 6px 4px;
+        }
+
+        body.light-theme .menu-divider {
+            background: rgba(20, 48, 34, 0.12);
+        }
+
+        .menu-item {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px solid transparent;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 10px 12px;
+            margin-bottom: 3px;
+            border-radius: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        body.light-theme .menu-item {
+            background: rgba(255, 255, 255, 0.42);
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: var(--liquid-border);
+        }
+
+        body.light-theme .menu-item:hover {
+            background: rgba(255, 255, 255, 0.88);
+            border-color: #ffffff;
+        }
+
+        .menu-item-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-pill-count {
+            font-size: 11.5px;
+            font-weight: 700;
+            background: rgba(251, 191, 36, 0.25);
+            color: #fde68a;
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            padding: 2px 8px;
+            border-radius: 9px;
+        }
+
+        body.light-theme .menu-pill-count {
+            background: rgba(245, 158, 11, 0.2);
+            color: #7c4a03;
+        }
+
+        .btn-quiz {
+            background: var(--liquid-surface);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            color: var(--qual-color);
+            border: 1px solid var(--liquid-border);
+            box-shadow: var(--liquid-rim);
+        }
+        .btn-quiz:hover {
+            background: var(--liquid-surface-hover);
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 35px 24px 95px;
+        }
+
+        .hero {
+            text-align: center;
+            max-width: 740px;
+            margin: 0 auto 30px;
+        }
+
+        .hero h1 {
+            font-size: 37px;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.7px;
+            margin-bottom: 12px;
+            background: var(--hero-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* ================= КАПЛИ СТАТИСТИКИ ================= */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            max-width: 720px;
+            margin: 0 auto 28px;
+        }
+
+        .stat-box {
+            background: var(--liquid-surface);
+            backdrop-filter: blur(22px) saturate(190%);
+            -webkit-backdrop-filter: blur(22px) saturate(190%);
+            border: 1px solid var(--liquid-border);
+            box-shadow: var(--liquid-rim), var(--liquid-shadow);
+            border-radius: 24px;
+            padding: 16px 18px;
+            text-align: center;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .stat-box:hover {
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        .stat-num {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-primary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* ================= ПАНЕЛЬ ПОИСКА ИЗ ЖИДКОГО СТЕКЛА ================= */
+        .controls {
+            background: var(--liquid-surface);
+            backdrop-filter: blur(24px) saturate(200%);
+            -webkit-backdrop-filter: blur(24px) saturate(200%);
+            border: 1px solid var(--liquid-border);
+            box-shadow: var(--liquid-rim), var(--liquid-shadow);
+            padding: 16px;
+            border-radius: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .search-wrapper {
+            width: 100%;
+            position: relative;
+        }
+
+        .search-wrapper span {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .controls input[type="text"] {
+            width: 100%;
+            padding: 12px 16px 12px 42px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--chip-border);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.25s;
+        }
+
+        .controls input[type="text"]:focus {
+            border-color: var(--accent-light);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .quick-chips-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            padding-top: 2px;
+        }
+
+        .quick-chip {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--chip-border);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 99px;
+            cursor: pointer;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .quick-chip:hover {
+            border-color: var(--accent-light);
+            color: var(--text-primary);
+            background: var(--chip-hover-bg);
+            transform: translateY(-1px);
+        }
+        .quick-chip.active {
+            background: linear-gradient(135deg, var(--accent-light), var(--accent-primary));
+            color: var(--accent-ink);
+            border-color: rgba(255, 255, 255, 0.8);
+            font-weight: 700;
+            box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.8), 0 4px 14px rgba(0, 0, 0, 0.22);
+        }
+
+        body.light-theme .quick-chip {
+            background: rgba(255, 255, 255, 0.66);
+            border-color: rgba(255, 255, 255, 0.92);
+            color: var(--text-primary);
+        }
+        body.light-theme .controls input[type="text"] {
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.92);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        /* ================= КАРТОЧКИ LIQUID GLASS ================= */
+        .card {
+            --mx: 50%;
+            --my: 25%;
+            background: var(--liquid-surface);
+            backdrop-filter: blur(22px) saturate(200%) contrast(105%);
+            -webkit-backdrop-filter: blur(22px) saturate(200%) contrast(105%);
+            border: 1px solid var(--liquid-border);
+            box-shadow: var(--liquid-rim), var(--liquid-shadow);
+            border-radius: 28px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition:
+                transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+                border-color 0.3s ease,
+                box-shadow 0.35s ease,
+                background 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            animation: cardReveal 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+        }
+
+        @keyframes cardReveal {
+            from { opacity: 0; transform: translateY(18px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 10%;
+            right: 10%;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.78), transparent);
+            pointer-events: none;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                340px circle at var(--mx) var(--my),
+                rgba(255, 255, 255, 0.2),
+                rgba(255, 255, 255, 0.06) 55%,
+                transparent 76%
+            );
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        body.light-theme .card::before {
+            background: radial-gradient(
+                340px circle at var(--mx) var(--my),
+                rgba(255, 255, 255, 0.78),
+                transparent 76%
+            );
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.018);
+            background: var(--liquid-surface-hover);
+            border-color: rgba(255, 255, 255, 0.45);
+        }
+
+        body.light-theme .card:hover {
+            border-color: #ffffff;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:active {
+            transform: scale(0.985);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 8px;
+        }
+
+        .popular-ribbon {
+            display: none;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #fef08a;
+            background: rgba(245, 158, 11, 0.18);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(253, 224, 71, 0.45);
+            padding: 3px 10px;
+            border-radius: 99px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        .popular-ribbon.visible {
+            display: inline-flex;
+        }
+        body.light-theme .popular-ribbon {
+            color: #7c4a03;
+            background: rgba(254, 243, 199, 0.78);
+            border-color: rgba(217, 119, 6, 0.35);
+        }
+
+        .code-tag {
+            font-family: monospace;
+            font-size: 11.5px;
+            color: var(--code-color);
+            background: rgba(255, 255, 255, 0.09);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--liquid-border);
+            padding: 4px 9px;
+            border-radius: 11px;
+            font-weight: 600;
+        }
+
+        body.light-theme .code-tag {
+            background: rgba(255, 255, 255, 0.75);
+            border-color: rgba(255, 255, 255, 0.92);
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            backdrop-filter: blur(12px);
+            white-space: nowrap;
+        }
+
+        .grant-yes {
+            background: rgba(16, 185, 129, 0.22);
+            color: #a7f3d0;
+            border: 1px solid rgba(110, 231, 183, 0.45);
+        }
+
+        body.light-theme .grant-yes {
+            background: rgba(216, 239, 226, 0.85);
+            color: #246445;
+            border-color: rgba(47, 125, 87, 0.28);
+        }
+
+        .grant-no {
+            background: rgba(244, 63, 94, 0.2);
+            color: #fecdd3;
+            border: 1px solid rgba(253, 164, 175, 0.42);
+        }
+
+        body.light-theme .grant-no {
+            background: rgba(254, 226, 226, 0.85);
+            color: #9f1239;
+            border-color: rgba(190, 18, 60, 0.25);
+        }
+
+        .card h2 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .qual {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--qual-color);
+            margin-bottom: 12px;
+        }
+
+        .price-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fef08a;
+            background: rgba(245, 158, 11, 0.16);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(253, 224, 71, 0.38);
+            padding: 3px 10px;
+            border-radius: 11px;
+        }
+        body.light-theme .price-tag {
+            color: #7c4a03;
+            background: rgba(254, 243, 199, 0.82);
+            border-color: rgba(217, 119, 6, 0.35);
+        }
+
+        .card-footer-hint {
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            color: var(--footer-color);
+            font-weight: 500;
+        }
+
+        body.light-theme .card-footer-hint {
+            border-top-color: rgba(16, 41, 39, 0.1);
+        }
+
+        .skills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-pill {
+            font-size: 11.5px;
+            padding: 4px 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        body.light-theme .skill-pill {
+            background: rgba(255, 255, 255, 0.72);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.92);
+        }
+
+        .icon-pill-btn {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--liquid-border);
+            color: var(--text-primary);
+            border-radius: 11px;
+            padding: 4px 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+        .icon-pill-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: scale(1.1);
+        }
+        .compare-btn.active {
+            background: linear-gradient(135deg, var(--accent-light), var(--accent-primary));
+            color: var(--accent-ink);
+            border-color: #ffffff;
+        }
+        .fav-btn.active {
+            background: rgba(251, 191, 36, 0.3);
+            color: #fef08a;
+            border-color: #fde047;
+        }
+        body.light-theme .icon-pill-btn {
+            background: rgba(255, 255, 255, 0.75);
+            border-color: rgba(255, 255, 255, 0.95);
+        }
+        body.light-theme .fav-btn.active {
+            background: #fef3c7;
+            color: #b45309;
+            border-color: #d97706;
+        }
+
+        /* ================= МОДАЛЬНЫЕ ОКНА (ПЛАВУЧИЕ, СЛЕГКА ЗАТЕМНЁННЫЕ) ================= */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.38);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        body.popup-frosted .modal {
+            background: rgba(0, 0, 0, 0.54);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        body.light-theme .modal {
+            background: rgba(16, 41, 39, 0.26);
+        }
+
+        body.light-theme.popup-frosted .modal {
+            background: rgba(16, 41, 39, 0.42);
+        }
+
+        .modal-content {
+            background: var(--popup-bg);
+            backdrop-filter: var(--popup-backdrop);
+            -webkit-backdrop-filter: blur(28px) saturate(210%);
+            border: 1.5px solid var(--popup-border);
+            box-shadow: var(--popup-rim), var(--popup-shadow);
+            text-shadow: var(--popup-text-shadow);
+            padding: 28px;
+            border-radius: 32px;
+            width: 560px;
+            max-width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: liquidPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), floatHover 6s ease-in-out 0.35s infinite;
+            position: relative;
+        }
+
+        .modal-content::before,
+        .menu-liquid::before,
+        .ai-chat-window::before,
+        .compare-dock::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 8%;
+            right: 8%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), transparent);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        body.light-theme .modal-content {
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 22px;
+            background: var(--popup-inner-bg);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: var(--text-primary);
+            width: 34px;
+            height: 34px;
+            border-radius: 13px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+            z-index: 3;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: scale(1.08);
+        }
+
+        body.light-theme .modal-close {
+            background: rgba(255, 255, 255, 0.82);
+            border-color: #ffffff;
+        }
+
+        .modal-content h3 {
+            font-size: 20px;
+            margin-bottom: 14px;
+            color: var(--text-primary);
+            padding-right: 34px;
+        }
+
+        .modal-content input, .modal-content textarea {
+            width: 100%;
+            padding: 11px 13px;
+            margin-bottom: 10px;
+            background: var(--popup-inner-bg);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-size: 13.5px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .detail-meta {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            background: var(--popup-inner-bg);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            padding: 14px;
+            border-radius: 18px;
+            margin: 16px 0;
+        }
+
+        .detail-meta div span {
+            display: block;
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+        }
+
+        .detail-meta div strong {
+            font-size: 13.5px;
+            color: var(--text-primary);
+        }
+
+        body.light-theme .detail-meta,
+        body.light-theme .modal-content input,
+        body.light-theme .modal-content textarea,
+        body.light-theme .quiz-option {
+            border-color: rgba(255, 255, 255, 0.92);
+        }
+
+        .status-box {
+            font-size: 12.5px;
+            padding: 8px 12px;
+            border-radius: 13px;
+            margin-bottom: 14px;
+            display: inline-block;
+        }
+
+        .status-ok {
+            background: rgba(16, 185, 129, 0.22);
+            color: #a7f3d0;
+            border: 1px solid rgba(110, 231, 183, 0.45);
+        }
+
+        body.light-theme .status-ok {
+            color: #246445;
+            background: rgba(216, 239, 226, 0.85);
+        }
+
+        .status-wait {
+            background: rgba(245, 158, 11, 0.22);
+            color: #fde68a;
+            border: 1px solid rgba(253, 224, 71, 0.45);
+        }
+
+        body.light-theme .status-wait {
+            color: #7c4a03;
+            background: rgba(254, 243, 199, 0.85);
+        }
+
+        .progress-wrap {
+            margin-bottom: 18px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--qual-color);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 7px;
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        body.light-theme .progress-bar-bg {
+            background: rgba(16, 41, 39, 0.14);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-light));
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            line-height: 1.45;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            text-align: left;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            background: var(--popup-inner-bg);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            border-radius: 16px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 13.5px;
+            line-height: 1.4;
+            font-family: inherit;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, border-color 0.2s;
+        }
+
+        .quiz-option:hover {
+            border-color: rgba(255, 255, 255, 0.68);
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateX(5px);
+        }
+
+        body.light-theme .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.88);
+        }
+
+        .quiz-letter {
+            min-width: 26px;
+            height: 26px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--qual-color);
+            font-weight: 700;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .result-card {
+            background: var(--popup-inner-bg);
+            border: 1px solid var(--popup-border);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .match-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-light), var(--accent-primary));
+            color: var(--accent-ink);
+            text-shadow: none;
+            font-weight: 800;
+            font-size: 12px;
+            padding: 4px 11px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .secondary-result {
+            background: var(--popup-inner-bg);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 15px;
+            padding: 12px 15px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-secondary);
+            background: var(--liquid-surface);
+            backdrop-filter: blur(22px);
+            border-radius: 24px;
+            border: 1px dashed var(--liquid-border);
+        }
+
+        /* ================= НИЖНИЙ ДОК СРАВНЕНИЯ ================= */
+        .compare-dock {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(140%);
+            border-radius: 24px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            z-index: 85;
+            transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-width: calc(100vw - 110px);
+            flex-wrap: wrap;
+        }
+        .compare-dock.visible {
+            transform: translateX(-50%) translateY(0);
+        }
+        .compare-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .compare-chip {
+            background: var(--popup-inner-bg);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: var(--code-color);
+            padding: 5px 11px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        body.light-theme .compare-chip {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: #ffffff;
+        }
+        .compare-chip button {
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .compare-table-wrap {
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+        .compare-table th, .compare-table td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+            vertical-align: top;
+        }
+        body.light-theme .compare-table th,
+        body.light-theme .compare-table td {
+            border-bottom-color: rgba(16, 41, 39, 0.12);
+        }
+        .compare-table th {
+            color: var(--text-secondary);
+            font-weight: 600;
+            width: 165px;
+            font-size: 12.5px;
+        }
+        .compare-table td strong {
+            color: var(--qual-color);
+            font-size: 15px;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .calc-field label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .calc-field select, .calc-field input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--popup-inner-bg);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+        }
+        .calc-field select option {
+            background: var(--bg-main);
+            color: var(--text-primary);
+        }
+        body.light-theme .calc-field select,
+        body.light-theme .calc-field input[type="number"] {
+            border-color: #ffffff;
+        }
+        .calc-result-item {
+            background: var(--popup-inner-bg);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 16px;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        body.light-theme .calc-result-item {
+            border-color: #ffffff;
+        }
+        .chance-high { background: rgba(16, 185, 129, 0.24); color: #a7f3d0; border: 1px solid rgba(110, 231, 183, 0.45); }
+        .chance-mid  { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(253, 224, 71, 0.45); }
+        .chance-paid { background: rgba(244, 63, 94, 0.2); color: #fecdd3; border: 1px solid rgba(253, 164, 175, 0.4); }
+        body.light-theme .chance-high { color: #246445; background: rgba(216, 239, 226, 0.85); }
+        body.light-theme .chance-mid  { color: #7c4a03; background: rgba(254, 243, 199, 0.85); }
+        body.light-theme .chance-paid { color: #9f1239; background: rgba(254, 226, 226, 0.85); }
+
+        .docs-box {
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 16px;
+            background: var(--popup-inner-bg);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            font-size: 12.5px;
+            line-height: 1.55;
+        }
+
+        .btn-danger {
+            background: rgba(244, 63, 94, 0.24);
+            color: #fecdd3;
+            border: 1px solid rgba(253, 164, 175, 0.45);
+            padding: 8px 14px;
+            font-size: 12.5px;
+        }
+        .btn-danger:hover {
+            background: rgba(244, 63, 94, 0.4);
+            color: #fff;
+        }
+        body.light-theme .btn-danger {
+            color: #9f1239;
+            background: rgba(254, 226, 226, 0.88);
+        }
+
+        /* ================= ВСТРОЕННЫЙ AI-ПОМОЩНИК ================= */
+        .ai-fab {
+            position: fixed;
+            bottom: 24px;
+            right: 26px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-light), var(--accent-primary));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            color: var(--accent-ink);
+            border: 1.5px solid rgba(255, 255, 255, 0.75);
+            box-shadow:
+                0 14px 32px rgba(0, 0, 0, 0.35),
+                inset 0 2px 3px rgba(255, 255, 255, 0.85);
+            font-size: 25px;
+            cursor: pointer;
+            z-index: 95;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+            animation: floatHover 4.5s ease-in-out infinite;
+        }
+        .ai-fab:hover {
+            transform: scale(1.1) translateY(-3px);
+        }
+
+        .ai-chat-window {
+            display: none;
+            position: fixed;
+            bottom: 94px;
+            right: 26px;
+            width: 380px;
+            max-width: calc(100vw - 32px);
+            height: 515px;
+            max-height: calc(100vh - 120px);
+            border-radius: 30px;
+            z-index: 96;
+            flex-direction: column;
+            overflow: hidden;
+            animation: liquidPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), floatHover 6s ease-in-out 0.35s infinite;
+        }
+        .ai-chat-window.open {
+            display: flex;
+        }
+
+        .ai-chat-header {
+            padding: 13px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        body.light-theme .ai-chat-header {
+            border-bottom-color: rgba(16, 41, 39, 0.12);
+        }
+
+        .mini-switch {
+            display: inline-flex;
+            background: var(--popup-inner-bg);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 10px;
+            padding: 2px;
+            gap: 2px;
+        }
+        .mini-switch button {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 7px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .mini-switch button.active {
+            background: var(--accent-light);
+            color: var(--accent-ink);
+            text-shadow: none;
+        }
+
+        .ai-messages {
+            flex: 1;
+            padding: 14px 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ai-msg {
+            max-width: 86%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 13px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        .ai-msg.bot {
+            align-self: flex-start;
+            background: var(--popup-inner-bg);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: var(--text-primary);
+            border-bottom-left-radius: 6px;
+        }
+        .ai-msg.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--accent-light), var(--accent-primary));
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            color: var(--accent-ink);
+            text-shadow: none;
+            font-weight: 600;
+            border-bottom-right-radius: 6px;
+        }
+
+        .ai-chips {
+            padding: 8px 14px;
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            scrollbar-width: none;
+        }
+        .ai-chips::-webkit-scrollbar { display: none; }
+        .ai-chip {
+            background: var(--popup-inner-bg);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: var(--code-color);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 99px;
+            white-space: nowrap;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.18s;
+        }
+        .ai-chip:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+        body.light-theme .ai-chip {
+            border-color: #ffffff;
+        }
+
+        .ai-input-bar {
+            padding: 10px 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            display: flex;
+            gap: 8px;
+        }
+        body.light-theme .ai-input-bar {
+            border-top-color: rgba(16, 41, 39, 0.12);
+        }
+        .ai-input-bar input {
+            flex: 1;
+            background: var(--popup-inner-bg);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            border-radius: 14px;
+            padding: 9px 12px;
+            color: var(--text-primary);
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+        }
+        body.light-theme .ai-input-bar input {
+            border-color: #ffffff;
+        }
+        .ai-send-btn {
+            background: linear-gradient(135deg, var(--accent-light), var(--accent-primary));
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            color: var(--accent-ink);
+            text-shadow: none;
+            border-radius: 14px;
+            padding: 0 14px;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 640px) {
+            header { padding: 12px 18px; }
+            .hero h1 { font-size: 26px; }
+            .stats-bar, .detail-meta, .calc-grid { grid-template-columns: 1fr; }
+            .grid { grid-template-columns: 1fr; }
+            .ai-fab { bottom: 18px; right: 18px; width: 52px; height: 52px; }
+            .ai-chat-window { right: 16px; bottom: 78px; }
+        }
+    </style>
+</head>
+<body data-palette="emerald">
+
+<!-- SVG-фильтр оптического преломления стекла (только для режима Линза) -->
+<svg style="position:absolute; width:0; height:0; pointer-events:none;" aria-hidden="true">
+    <defs>
+        <filter id="liquidLensFilter" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise"/>
+            <feGaussianBlur in="noise" stdDeviation="2.5" result="smoothNoise"/>
+            <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </defs>
+</svg>
+
+<!-- Приглушённый фон с сеткой, орбитальными кольцами и перетекающими каплями -->
+<div class="liquid-canvas">
+    <div class="ambient-grid"></div>
+    <div class="ambient-ring ring-1"></div>
+    <div class="ambient-ring ring-2"></div>
+    <div class="liquid-blob blob-1"></div>
+    <div class="liquid-blob blob-2"></div>
+    <div class="liquid-blob blob-3"></div>
+</div>
+
+<header>
+    <div class="logo">
+        <div class="logo-badge">
+            <img src="{{ url_for('static', filename='ekeb.png') }}" alt="EKEB Logo">
+        </div>
+        <span>EKEB <span class="logo-accent">SPECIALTIES</span></span>
+        {% if is_admin %}
+        <span class="admin-pill" data-i18n="admin_badge">АДМИН</span>
+        {% endif %}
+    </div>
+
+    <div class="header-actions" id="menuWrapper">
+        {% if is_admin %}
+        <button class="btn btn-primary" onclick="document.getElementById('addModal').style.display='flex'">
+            + <span data-i18n="nav_add">Добавить</span>
+        </button>
+        {% endif %}
+
+        <button class="btn btn-menu" id="menuToggleBtn" onclick="toggleHeaderMenu(event)">
+            <span>☰</span>
+            <span data-i18n="nav_menu">Меню</span>
+            <span class="menu-badge-dot" id="menuFavDot">0</span>
+        </button>
+
+        <!-- Выпадающее меню инструментов -->
+        <div class="dropdown-menu menu-liquid" id="headerDropdown">
+            <div class="menu-section-label" data-i18n="menu_palette">Цветовая гамма</div>
+            <div class="palette-segmented">
+                <button type="button" class="palette-btn active" data-palette="emerald" onclick="setColorPalette('emerald')">
+                    <span class="swatch-dot" style="background:#10b981;"></span>
+                    <span data-i18n="pal_emerald">Изумруд</span>
+                </button>
+                <button type="button" class="palette-btn" data-palette="burgundy" onclick="setColorPalette('burgundy')">
+                    <span class="swatch-dot" style="background:#e11d48;"></span>
+                    <span data-i18n="pal_burgundy">Бургунди</span>
+                </button>
+                <button type="button" class="palette-btn" data-palette="aqua" onclick="setColorPalette('aqua')">
+                    <span class="swatch-dot" style="background:#14b8a6;"></span>
+                    <span data-i18n="pal_aqua">Аква</span>
+                </button>
+            </div>
+
+            <div class="menu-divider"></div>
+
+            <div class="menu-section-label" data-i18n="menu_glass">Стиль жидкого стекла</div>
+            <div class="mode-segmented">
+                <button type="button" class="mode-btn active" data-glass="lens" onclick="setPopupGlassMode('lens')" data-i18n="glass_lens">🫧 Линза</button>
+                <button type="button" class="mode-btn" data-glass="frosted" onclick="setPopupGlassMode('frosted')" data-i18n="glass_frosted">🌫️ Матовый</button>
+            </div>
+
+            <div class="menu-divider"></div>
+
+            <div class="menu-section-label" data-i18n="menu_lang">Язык интерфейса</div>
+            <div class="lang-segmented">
+                <button type="button" class="lang-btn active" data-lang="ru" onclick="setLanguage('ru')">RU</button>
+                <button type="button" class="lang-btn" data-lang="kz" onclick="setLanguage('kz')">KZ</button>
+                <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+            </div>
+
+            <div class="menu-divider"></div>
+
+            <button type="button" class="menu-item" onclick="closeHeaderMenu(); openFavModal()">
+                <span class="menu-item-left"><span>⭐</span> <span data-i18n="nav_fav">Избранное</span></span>
+                <span class="menu-pill-count" id="favHeaderCount">0</span>
+            </button>
+
+            <button type="button" class="menu-item" onclick="closeHeaderMenu(); openCalcModal()">
+                <span class="menu-item-left"><span>🧮</span> <span data-i18n="nav_calc">Калькулятор грантов</span></span>
+            </button>
+
+            <button type="button" class="menu-item" onclick="closeHeaderMenu(); openQuiz()">
+                <span class="menu-item-left"><span>🧭</span> <span data-i18n="nav_quiz">Тест (12 вопросов)</span></span>
+            </button>
+
+            <button type="button" class="menu-item" onclick="closeHeaderMenu(); toggleAiChat()">
+                <span class="menu-item-left"><span>🤖</span> <span data-i18n="nav_ai">AI-помощник EKEB</span></span>
+            </button>
+
+            <div class="menu-divider"></div>
+
+            <button type="button" class="menu-item" onclick="toggleTheme()">
+                <span class="menu-item-left">
+                    <span id="themeIcon">☀️</span>
+                    <span id="themeLabel" data-i18n="theme_light">Светлая тема</span>
+                </span>
+            </button>
+
+            <div class="menu-divider"></div>
+
+            {% if is_admin %}
+            <button type="button" class="menu-item" onclick="closeHeaderMenu(); logoutAdmin()" style="color:#fecdd3;">
+                <span class="menu-item-left">
+                    <span>🚪</span>
+                    <span data-i18n="admin_logout">Выйти из админки</span>
+                </span>
+            </button>
+            {% else %}
+            <button type="button" class="menu-item" onclick="closeHeaderMenu(); openAdminLoginModal()">
+                <span class="menu-item-left">
+                    <span>🔐</span>
+                    <span data-i18n="admin_login">Вход для админа</span>
+                </span>
+            </button>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="hero">
+        <h1 data-i18n="hero_title">Справочник специальностей колледжа</h1>
+        <p data-i18n="hero_sub">Нажмите на карточку специальности для подробностей, сохраняйте понравившиеся программы в избранное (⭐) для печати памятки или пройдите профориентационный тест.</p>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat-box">
+            <div class="stat-num" id="totalCount">0</div>
+            <div class="stat-label" data-i18n="stat_total">Всего квалификаций</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num" style="color:var(--accent-light);" id="grantCount">0</div>
+            <div class="stat-label" data-i18n="stat_grant">С гос. грантом</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num" style="color:var(--qual-color);" id="visibleCount">0</div>
+            <div class="stat-label" data-i18n="stat_visible">Показано сейчас</div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <div class="search-wrapper">
+            <span>🔍</span>
+            <input type="text" id="searchInput" data-i18n-placeholder="search_ph" placeholder="Поиск по коду (4S...), названию, цене, навыкам..." onkeyup="filterCards()">
+        </div>
+
+        <div class="quick-chips-row" id="quickChipsRow">
+            <button type="button" class="quick-chip active" data-chip="all" onclick="applyQuickChip('all')" data-i18n="chip_all">✨ Все</button>
+            <button type="button" class="quick-chip" data-chip="it" onclick="applyQuickChip('it')" data-i18n="chip_it">💻 IT и сети</button>
+            <button type="button" class="quick-chip" data-chip="finance" onclick="applyQuickChip('finance')" data-i18n="chip_fin">💰 Экономика и финансы</button>
+            <button type="button" class="quick-chip" data-chip="law" onclick="applyQuickChip('law')" data-i18n="chip_law">⚖️ Право</button>
+            <button type="button" class="quick-chip" data-chip="grant" onclick="applyQuickChip('grant')" data-i18n="chip_grant">🎓 Есть грант</button>
+            <button type="button" class="quick-chip" data-chip="new" onclick="applyQuickChip('new')" data-i18n="chip_new">⏳ Новые лицензии</button>
+        </div>
+    </div>
+
+    <div class="grid" id="cardsGrid">
+        {% for spec in specialties %}
+        <div class="card"
+             style="animation-delay: {{ loop.index0 * 0.045 }}s;"
+             data-code="{{ spec.code }}"
+             data-grant="{{ spec.grant }}"
+             data-name="{{ spec.name }}"
+             data-qual="{{ spec.qualification }}"
+             data-dur9="{{ spec.duration_9 }}"
+             data-status="{{ spec.status or '' }}"
+             data-price="{{ spec.price or '380 000 ₸' }}"
+             data-search="{{ spec.code }} {{ spec.name }} {{ spec.qualification }} {{ spec.skills }} {{ spec.description }} {{ spec.price }} {{ spec.status or '' }}"
+             onmousemove="handleCardSpotlight(event, this)"
+             onclick='openDetailModal({{ spec | tojson | safe }}, {{ loop.index0 }})'>
+            <div>
+                <div class="card-top">
+                    <span class="code-tag">{{ spec.code }}</span>
+                    <div style="display:flex; align-items:center; gap:5px;">
+                        <span class="badge card-grant-badge {{ 'grant-yes' if spec.grant == 'Есть' else 'grant-no' }}">
+                            {{ '✓ Грант / договор' if spec.grant == 'Есть' else '✕ Только договор' }}
+                        </span>
+                        <button type="button"
+                                class="icon-pill-btn fav-btn"
+                                data-code="{{ spec.code }}"
+                                onclick='toggleFavorite(event, {{ spec | tojson | safe }})'
+                                title="В избранное">☆</button>
+                        <button type="button"
+                                class="icon-pill-btn compare-btn"
+                                data-code="{{ spec.code }}"
+                                onclick='toggleCompare(event, {{ spec | tojson | safe }})'
+                                title="Добавить к сравнению">⚖️</button>
+                    </div>
+                </div>
+
+                <div class="popular-ribbon" data-code="{{ spec.code }}" data-i18n="popular_badge">🔥 Выбор абитуриентов</div>
+
+                <h2 class="card-title">{{ spec.name }}</h2>
+                <div class="qual card-qual">{{ spec.qualification }}</div>
+
+                <div class="skills-wrap">
+                    {% for skill in spec.skills.split(',')[:3] %}
+                    <span class="skill-pill">{{ skill.strip() }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="card-footer-hint">
+                <span class="card-dur">9 кл. — {{ spec.duration_9 }}</span>
+                <span class="price-tag">{{ spec.price or '380 000 ₸' }}</span>
+            </div>
+        </div>
+        {% endfor %}
+        <div class="empty-state" id="emptyState" style="display:none;">
+            <h3 data-i18n="empty_title">Ничего не найдено</h3>
+            <p style="margin-top:6px;" data-i18n="empty_sub">Попробуйте изменить запрос или выбрать другой фильтр.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Встроенный AI-помощник -->
+<button type="button" class="ai-fab" onclick="toggleAiChat()" title="AI-помощник EKEB">🤖</button>
+
+<div class="ai-chat-window popup-liquid" id="aiChatWindow">
+    <div class="ai-chat-header">
+        <div style="display:flex; align-items:center; gap:9px;">
+            <div style="width:30px; height:30px; border-radius:10px; background:linear-gradient(135deg,var(--accent-light),var(--accent-primary)); color:var(--accent-ink); border:1px solid rgba(255,255,255,0.6); display:flex; align-items:center; justify-content:center; font-size:15px;">🤖</div>
+            <div>
+                <div style="font-weight:700; font-size:13px;" data-i18n="ai_title">AI-консультант EKEB</div>
+                <div style="font-size:10.5px; color:var(--qual-color);" data-i18n="ai_status">● Онлайн</div>
+            </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+            <div class="mini-switch">
+                <button type="button" class="mode-btn active" data-glass="lens" onclick="setPopupGlassMode('lens')" title="Линза">🫧</button>
+                <button type="button" class="mode-btn" data-glass="frosted" onclick="setPopupGlassMode('frosted')" title="Матовый">🌫️</button>
+            </div>
+            <button type="button" class="icon-pill-btn" onclick="toggleAiChat()">✕</button>
+        </div>
+    </div>
+
+    <div class="ai-messages" id="aiMessages"></div>
+    <div class="ai-chips" id="aiChips"></div>
+
+    <form class="ai-input-bar" onsubmit="handleAiSubmit(event)">
+        <input type="text" id="aiInput" data-i18n-placeholder="ai_ph" placeholder="Спросите про грант, цены, сроки, IT..." autocomplete="off">
+        <button type="submit" class="ai-send-btn">➤</button>
+    </form>
+</div>
+
+<!-- Модальное окно: Вход для администратора -->
+<div class="modal" id="adminLoginModal" onclick="if(event.target===this) this.style.display='none'">
+    <div class="modal-content" style="width: 400px;">
+        <button class="modal-close" onclick="document.getElementById('adminLoginModal').style.display='none'">✕</button>
+        <h3 data-i18n="admin_modal_title">🔐 Вход для администратора</h3>
+        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;" data-i18n="admin_modal_sub">
+            Введите PIN-код администратора, чтобы получить доступ к добавлению, редактированию и удалению специальностей.
+        </p>
+        <form onsubmit="submitAdminLogin(event)">
+            <input type="password" id="adminPinField" placeholder="PIN-код (например, 1234)" required autocomplete="off">
+            <div id="adminLoginError" style="color:#fecdd3; font-size:12.5px; margin-bottom:10px; display:none;"></div>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:6px;">
+                <button type="button" class="btn" style="background:rgba(255,255,255,0.12); color:inherit;" onclick="document.getElementById('adminLoginModal').style.display='none'" data-i18n="btn_cancel">Отмена</button>
+                <button type="submit" class="btn btn-primary" data-i18n="btn_enter">Войти</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Мини-окно подробной информации о специальности -->
+<div class="modal" id="detailModal" onclick="if(event.target===this) this.style.display='none'">
+    <div class="modal-content">
+        <button class="modal-close" onclick="document.getElementById('detailModal').style.display='none'">✕</button>
+        <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
+            <span class="code-tag" id="detCode"></span>
+            <span class="badge" id="detGrant"></span>
+            <span style="font-size:11.5px; color:var(--text-secondary);" id="detViewsBadge"></span>
+        </div>
+        <h3 id="detName" style="margin-bottom:4px;"></h3>
+        <div class="qual" id="detQual" style="margin-bottom:12px;"></div>
+
+        <div id="detStatusWrap"></div>
+
+        <div class="detail-meta">
+            <div>
+                <span data-i18n="det_after9">После 9 класса</span>
+                <strong id="detDur9"></strong>
+            </div>
+            <div>
+                <span data-i18n="det_after11">После 11 класса</span>
+                <strong id="detDur11"></strong>
+            </div>
+            <div>
+                <span data-i18n="det_form">Форма обучения</span>
+                <strong id="detForm"></strong>
+            </div>
+            <div>
+                <span data-i18n="det_price">Стоимость (договор / год)</span>
+                <strong id="detPrice" style="color:#fde047;"></strong>
+            </div>
+        </div>
+
+        <p id="detDesc" style="font-size:14px; line-height:1.6; color:var(--text-primary); margin-bottom:16px;"></p>
+
+        <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px; font-weight:600;" data-i18n="det_skills">КЛЮЧЕВЫЕ НАВЫКИ:</div>
+        <div class="skills-wrap" id="detSkills"></div>
+
+        {% if is_admin %}
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:22px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.18);">
+            <button type="button" class="btn btn-quiz" style="padding:8px 14px; font-size:12.5px;" onclick="openEditSpecModal()">✏️ <span data-i18n="btn_edit">Редактировать</span></button>
+            <button type="button" class="btn btn-danger" onclick="confirmDeleteSpec()">🗑️ <span data-i18n="btn_delete">Удалить</span></button>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Модальное окно: Избранное и экспорт памятки -->
+<div class="modal" id="favModal" onclick="if(event.target===this) this.style.display='none'">
+    <div class="modal-content" style="width: 600px;">
+        <button class="modal-close" onclick="document.getElementById('favModal').style.display='none'">✕</button>
+        <h3 data-i18n="fav_title">⭐ Избранные специальности</h3>
+        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;" data-i18n="fav_sub">
+            Здесь собраны отмеченные вами программы. Вы можете распечатать их или сохранить как PDF-памятку абитуриента.
+        </p>
+
+        <div id="favListBody" style="max-height: 330px; overflow-y: auto; padding-right: 4px;"></div>
+
+        <div id="favActionsBar" style="display:none; justify-content:space-between; gap:10px; margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.18); flex-wrap:wrap;">
+            <button type="button" class="btn btn-danger" onclick="clearFavorites()" data-i18n="btn_clear">Очистить список</button>
+            <button type="button" class="btn btn-primary" onclick="printApplicantMemo()">🖨️ <span data-i18n="btn_print">Скачать памятку / Печать (PDF)</span></button>
+        </div>
+    </div>
+</div>
+
+{% if is_admin %}
+<div class="modal" id="addModal" onclick="if(event.target===this) this.style.display='none'">
+    <div class="modal-content">
+        <button class="modal-close" onclick="document.getElementById('addModal').style.display='none'">✕</button>
+        <h3 data-i18n="add_title">Новая квалификация</h3>
+        <form action="/add" method="POST">
+            <input type="text" name="code" placeholder="Код (4S06130103)" required>
+            <input type="text" name="name" placeholder="Специальность (Программное обеспечение)" required>
+            <input type="text" name="qualification" placeholder="Квалификация (Разработчик ПО)" required>
+            <input type="text" name="duration_9" placeholder="Срок после 9 класса (3 года 10 мес.)">
+            <input type="text" name="duration_11" placeholder="Срок после 11 класса (2 года 10 мес.)">
+            <input type="text" name="form" placeholder="Форма обучения (Очная)">
+            <input type="text" name="grant" placeholder="Грант (Есть / Нет)">
+            <input type="text" name="price" placeholder="Стоимость в год (например, 420 000 ₸)" required>
+            <input type="text" name="skills" placeholder="Навыки через запятую (Python, SQL, Git)">
+            <textarea name="description" rows="2" placeholder="Краткое описание программы"></textarea>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+                <button type="button" class="btn" style="background:rgba(255,255,255,0.12); color:inherit;" onclick="document.getElementById('addModal').style.display='none'" data-i18n="btn_cancel">Отмена</button>
+                <button type="submit" class="btn btn-primary" data-i18n="btn_save">Сохранить в базу</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="editModal" onclick="if(event.target===this) this.style.display='none'">
+    <div class="modal-content">
+        <button class="modal-close" onclick="document.getElementById('editModal').style.display='none'">✕</button>
+        <h3 data-i18n="edit_title">✏️ Редактировать специальность</h3>
+        <form id="editForm" method="POST">
+            <input type="text" name="code" id="editCode" required>
+            <input type="text" name="name" id="editName" required>
+            <input type="text" name="qualification" id="editQual" required>
+            <input type="text" name="duration_9" id="editDur9">
+            <input type="text" name="duration_11" id="editDur11">
+            <input type="text" name="form" id="editFormInput">
+            <input type="text" name="grant" id="editGrant">
+            <input type="text" name="price" id="editPrice" placeholder="Стоимость в год (380 000 ₸)" required>
+            <input type="text" name="skills" id="editSkills">
+            <textarea name="description" id="editDesc" rows="2"></textarea>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+                <button type="button" class="btn" style="background:rgba(255,255,255,0.12); color:inherit;" onclick="document.getElementById('editModal').style.display='none'" data-i18n="btn_cancel">Отмена</button>
+                <button type="submit" class="btn btn-primary" data-i18n="btn_save_changes">Сохранить изменения</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<form id="deleteForm" method="POST" style="display:none;"></form>
+{% endif %}
+
+<!-- Модальное окно: Тест профориентации (12 вопросов) -->
+<div class="modal" id="quizModal" onclick="if(event.target===this) this.style.display='none'">
+    <div class="modal-content">
+        <button class="modal-close" onclick="document.getElementById('quizModal').style.display='none'">✕</button>
+        <h3 data-i18n="quiz_title">🧭 Профориентационный тест EKEB</h3>
+        <div id="quizBody"></div>
+    </div>
+</div>
+
+<!-- Модальное окно: Калькулятор поступления -->
+<div class="modal" id="calcModal" onclick="if(event.target===this) this.style.display='none'">
+    <div class="modal-content" style="width: 640px;">
+        <button class="modal-close" onclick="document.getElementById('calcModal').style.display='none'">✕</button>
+        <h3 data-i18n="calc_title">🧮 Калькулятор поступления и грантов</h3>
+        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;" data-i18n="calc_sub">
+            Укажите класс окончания школы и средний балл аттестата, чтобы рассчитать шансы на государственный грант, срок и стоимость обучения.
+        </p>
+
+        <div class="calc-grid">
+            <div class="calc-field">
+                <label data-i18n="calc_base">База поступления:</label>
+                <select id="calcGrade" onchange="calculateAdmission()">
+                    <option value="9" data-i18n="calc_g9">После 9 класса</option>
+                    <option value="11" data-i18n="calc_g11">После 11 класса</option>
+                </select>
+            </div>
+            <div class="calc-field">
+                <label data-i18n="calc_gpa">Средний балл аттестата (от 3.0 до 5.0):</label>
+                <input type="number" id="calcGpa" min="3.0" max="5.0" step="0.1" value="4.3" oninput="calculateAdmission()">
+            </div>
+        </div>
+
+        <div id="calcResultsList" style="max-height: 290px; overflow-y: auto; padding-right: 4px;"></div>
+        <div class="docs-box" id="calcDocsBox"></div>
+    </div>
+</div>
+
+<!-- Нижняя панель сравнения -->
+<div class="compare-dock popup-liquid" id="compareDock">
+    <div class="compare-chips" id="compareChips"></div>
+    <div style="display:flex; gap:8px; margin-left:auto;">
+        <button class="btn" style="background:rgba(255,255,255,0.12); color:inherit; padding:8px 12px; font-size:12.5px;" onclick="clearCompare()" data-i18n="btn_clear_short">Очистить</button>
+        <button class="btn btn-primary" style="padding:8px 16px; font-size:13px;" onclick="openCompareModal()"><span data-i18n="btn_compare">Сравнить</span> (<span id="compareCount">0</span>)</button>
+    </div>
+</div>
+
+<!-- Модальное окно: Сравнение специальностей -->
+<div class="modal" id="compareModal" onclick="if(event.target===this) this.style.display='none'">
+    <div class="modal-content" style="width: 840px;">
+        <button class="modal-close" onclick="document.getElementById('compareModal').style.display='none'">✕</button>
+        <h3 data-i18n="comp_title">⚖️ Сравнение специальностей</h3>
+        <div class="compare-table-wrap" id="compareTableBody"></div>
+    </div>
+</div>
+
+<script>
+const allSpecialtiesData = {{ specialties | tojson | safe }};
+const isAdmin = {{ is_admin | tojson }};
+let currentLang = localStorage.getItem('ekeb_lang') || 'ru';
+let popupGlassMode = localStorage.getItem('ekeb_popup_glass') || 'lens';
+let currentPalette = localStorage.getItem('ekeb_palette') || 'emerald';
+let activeQuickChip = 'all';
+let activeCategoryOverride = '';
+
+/* ================= ЦВЕТОВАЯ ГАММА: ИЗУМРУД / БУРГУНДИ / АКВА СПЛЕШ ================= */
+function setColorPalette(palette) {
+    const valid = ['emerald', 'burgundy', 'aqua'];
+    currentPalette = valid.includes(palette) ? palette : 'emerald';
+    localStorage.setItem('ekeb_palette', currentPalette);
+    document.body.setAttribute('data-palette', currentPalette);
+
+    document.querySelectorAll('.palette-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-palette') === currentPalette);
+    });
+}
+
+/* ================= ПЕРЕКЛЮЧЕНИЕ ДВУХ ВАРИАНТОВ ЖИДКОГО СТЕКЛА ДЛЯ ВСПЛЫВАЮЩИХ ОКОН ================= */
+function setPopupGlassMode(mode) {
+    popupGlassMode = mode === 'frosted' ? 'frosted' : 'lens';
+    localStorage.setItem('ekeb_popup_glass', popupGlassMode);
+    document.body.classList.toggle('popup-frosted', popupGlassMode === 'frosted');
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-glass') === popupGlassMode);
+    });
+}
+
+/* ================= 1. АНИМАЦИЯ СЧЁТЧИКОВ (COUNTER-UP) ================= */
+function animateCounter(el, target, duration = 650) {
+    if (!el) return;
+    const startTime = performance.now();
+    function update(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.innerText = Math.round(eased * target);
+        if (progress < 1) {
+            requestAnimationFrame(update);
+        } else {
+            el.innerText = target;
+        }
+    }
+    requestAnimationFrame(update);
+}
+
+/* ================= 2. ИНТЕРАКТИВНЫЙ БЛИК SPOTLIGHT НА КАРТОЧКАХ ================= */
+function handleCardSpotlight(event, cardEl) {
+    const rect = cardEl.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    cardEl.style.setProperty('--mx', `${x}px`);
+    cardEl.style.setProperty('--my', `${y}px`);
+}
+
+/* ================= 3. СЧЁТЧИК ПОПУЛЯРНОСТИ («ВЫБОР АБИТУРИЕНТОВ») ================= */
+const defaultPopularity = {
+    "4S06130103": 28,
+    "3W04110101 · 4S04110102": 22,
+    "4S04210101": 19
+};
+
+function getPopularityMap() {
+    const saved = JSON.parse(localStorage.getItem('ekeb_popularity') || 'null');
+    if (saved) return saved;
+    localStorage.setItem('ekeb_popularity', JSON.stringify(defaultPopularity));
+    return { ...defaultPopularity };
+}
+
+function incrementPopularity(code, amount = 1) {
+    if (!code) return;
+    const map = getPopularityMap();
+    map[code] = (map[code] || 5) + amount;
+    localStorage.setItem('ekeb_popularity', JSON.stringify(map));
+    updatePopularBadges();
+}
+
+function updatePopularBadges() {
+    const map = getPopularityMap();
+    const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
+    const topCodes = entries.slice(0, 3).map(e => e[0]);
+
+    document.querySelectorAll('.popular-ribbon').forEach(ribbon => {
+        const code = ribbon.getAttribute('data-code');
+        ribbon.classList.toggle('visible', topCodes.includes(code));
+    });
+}
+
+/* ================= 4. БЫСТРЫЕ ТЕГИ-ФИЛЬТРЫ (CHIPS) ================= */
+function applyQuickChip(chipType) {
+    activeQuickChip = chipType;
+    activeCategoryOverride = '';
+
+    document.querySelectorAll('.quick-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-chip') === chipType);
+    });
+
+    filterCards();
+}
+
+/* ================= УПРАВЛЕНИЕ ВХОДОМ АДМИНИСТРАТОРА ================= */
+function openAdminLoginModal() {
+    document.getElementById('adminLoginError').style.display = 'none';
+    document.getElementById('adminPinField').value = '';
+    document.getElementById('adminLoginModal').style.display = 'flex';
+    setTimeout(() => document.getElementById('adminPinField').focus(), 100);
+}
+
+async function submitAdminLogin(event) {
+    event.preventDefault();
+    const pin = document.getElementById('adminPinField').value.trim();
+    const errBox = document.getElementById('adminLoginError');
+
+    try {
+        const res = await fetch('/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pin })
+        });
+        const data = await res.json();
+        if (data.success) {
+            window.location.reload();
+        } else {
+            errBox.innerText = data.error || 'Неверный PIN-код';
+            errBox.style.display = 'block';
+        }
+    } catch (e) {
+        errBox.innerText = 'Ошибка соединения с сервером';
+        errBox.style.display = 'block';
+    }
+}
+
+async function logoutAdmin() {
+    await fetch('/admin/logout', { method: 'POST' });
+    window.location.reload();
+}
+
+/* ================= УПРАВЛЕНИЕ ВЫПАДАЮЩИМ МЕНЮ ================= */
+function toggleHeaderMenu(event) {
+    event.stopPropagation();
+    const dropdown = document.getElementById('headerDropdown');
+    const btn = document.getElementById('menuToggleBtn');
+    const isOpen = dropdown.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+}
+
+function closeHeaderMenu() {
+    document.getElementById('headerDropdown').classList.remove('open');
+    document.getElementById('menuToggleBtn').classList.remove('open');
+}
+
+document.addEventListener('click', (e) => {
+    const wrapper = document.getElementById('menuWrapper');
+    if (wrapper && !wrapper.contains(e.target)) {
+        closeHeaderMenu();
+    }
+});
+
+/* ================= СЛОВАРЬ ПЕРЕВОДОВ (RU / KZ / EN) ================= */
+const i18n = {
+    ru: {
+        nav_add: "Добавить",
+        nav_menu: "Меню",
+        menu_palette: "Цветовая гамма",
+        pal_emerald: "Изумруд",
+        pal_burgundy: "Бургунди",
+        pal_aqua: "Аква",
+        menu_glass: "Стиль жидкого стекла",
+        glass_lens: "🫧 Линза",
+        glass_frosted: "🌫️ Матовый",
+        menu_lang: "Язык интерфейса",
+        nav_fav: "Избранное",
+        nav_calc: "Калькулятор грантов",
+        nav_quiz: "Тест (12 вопросов)",
+        nav_ai: "AI-помощник EKEB",
+        admin_badge: "АДМИН",
+        admin_login: "Вход для админа",
+        admin_logout: "Выйти из админки",
+        admin_modal_title: "🔐 Вход для администратора",
+        admin_modal_sub: "Введите PIN-код администратора, чтобы получить доступ к добавлению, редактированию и удалению специальностей.",
+        btn_enter: "Войти",
+        ai_title: "AI-консультант EKEB",
+        ai_status: "● Онлайн",
+        ai_ph: "Спросите про грант, цены, сроки, IT...",
+        theme_light: "Светлая тема",
+        theme_dark: "Тёмная тема",
+        hero_title: "Справочник специальностей колледжа",
+        hero_sub: "Нажмите на карточку специальности для подробностей, сохраняйте понравившиеся программы в избранное (⭐) для печати памятки или пройдите профориентационный тест.",
+        stat_total: "Всего квалификаций",
+        stat_grant: "С гос. грантом",
+        stat_visible: "Показано сейчас",
+        search_ph: "Поиск по коду (4S...), названию, цене, навыкам...",
+        chip_all: "✨ Все",
+        chip_it: "💻 IT и сети",
+        chip_fin: "💰 Экономика и финансы",
+        chip_law: "⚖️ Право",
+        chip_grant: "🎓 Есть грант",
+        chip_new: "⏳ Новые лицензии",
+        popular_badge: "🔥 Выбор абитуриентов",
+        views_label: "Просмотров:",
+        badge_grant_yes: "✓ Грант / договор",
+        badge_grant_no: "✕ Только договор",
+        det_grant_yes: "✓ Грант / договор",
+        det_grant_no: "✕ Только договор",
+        card_dur: "9 кл. —",
+        empty_title: "Ничего не найдено",
+        empty_sub: "Попробуйте изменить запрос или выбрать другой фильтр.",
+        det_after9: "После 9 класса",
+        det_after11: "После 11 класса",
+        det_form: "Форма обучения",
+        det_price: "Стоимость (договор / год)",
+        det_skills: "КЛЮЧЕВЫЕ НАВЫКИ:",
+        btn_edit: "Редактировать",
+        btn_delete: "Удалить",
+        fav_title: "⭐ Избранные специальности",
+        fav_sub: "Здесь собраны отмеченные вами программы. Вы можете распечатать их или сохранить как PDF-памятку абитуриента.",
+        fav_empty: "В избранном пока пусто.<br>Нажмите на звёздочку <strong>☆</strong> в углу любой понравившейся карточки.",
+        btn_clear: "Очистить список",
+        btn_clear_short: "Очистить",
+        btn_print: "Скачать памятку / Печать (PDF)",
+        add_title: "Новая квалификация",
+        edit_title: "✏️ Редактировать специальность",
+        btn_cancel: "Отмена",
+        btn_save: "Сохранить в базу",
+        btn_save_changes: "Сохранить изменения",
+        quiz_title: "🧭 Профориентационный тест EKEB",
+        calc_title: "🧮 Калькулятор поступления и грантов",
+        calc_sub: "Укажите класс окончания школы и средний балл аттестата, чтобы рассчитать шансы на государственный грант, срок и стоимость обучения.",
+        calc_base: "База поступления:",
+        calc_g9: "После 9 класса",
+        calc_g11: "После 11 класса",
+        calc_gpa: "Средний балл аттестата (от 3.0 до 5.0):",
+        chance_high: "Высокий шанс на грант",
+        chance_mid: "Средний шанс (конкурс)",
+        chance_paid: "Ниже проходного / Договор",
+        chance_only_paid: "Только договор",
+        docs_html: `<strong>📄 Необходимые документы для приёмной комиссии:</strong><br>
+            • Заявление о приёме и удостоверение личности / свидетельство о рождении (копия)<br>
+            • Подлинник документа об образовании (аттестат за 9 или 11 класс)<br>
+            • Медицинская справка формы № 075-У + снимок флюорографии<br>
+            • 4 фотографии размером 3×4 см`,
+        btn_compare: "Сравнить",
+        comp_title: "⚖️ Сравнение специальностей",
+        comp_rows: ["Специальность", "Квалификация", "Код", "Форма финансирования", "Стоимость (в год)", "После 9 класса", "После 11 класса", "Форма обучения", "Статус / примечание", "Ключевые навыки"],
+        q_progress: "Вопрос",
+        q_of: "из",
+        q_back: "← Назад",
+        q_hint: "Выберите наиболее близкий вариант",
+        q_done: "Тест завершён!",
+        q_match: "Совпадение:",
+        q_quals: "Квалификации:",
+        q_alt: "Альтернативное направление (2-е место):",
+        q_show: "Показать в справочнике",
+        q_retry: "Пройти заново"
+    },
+    kz: {
+        nav_add: "Қосу",
+        nav_menu: "Мәзір",
+        menu_palette: "Түс гаммасы",
+        pal_emerald: "Изумруд",
+        pal_burgundy: "Бургунди",
+        pal_aqua: "Аква",
+        menu_glass: "Сұйық әйнек стилі",
+        glass_lens: "🫧 Линза",
+        glass_frosted: "🌫️ Күңгірт",
+        menu_lang: "Интерфейс тілі",
+        nav_fav: "Таңдаулылар",
+        nav_calc: "Грант калькуляторы",
+        nav_quiz: "Тест (12 сұрақ)",
+        nav_ai: "AI-көмекші EKEB",
+        admin_badge: "АДМИН",
+        admin_login: "Админ ретінде кіру",
+        admin_logout: "Админкадан шығу",
+        admin_modal_title: "🔐 Әкімші кіруі",
+        admin_modal_sub: "Мамандықтарды қосу, өңдеу және жою үшін әкімші PIN-кодын енгізіңіз.",
+        btn_enter: "Кіру",
+        ai_title: "AI-кеңесші EKEB",
+        ai_status: "● Онлайн",
+        ai_ph: "Грант, баға, мерзім, IT туралы сұраңыз...",
+        theme_light: "Жарық тема",
+        theme_dark: "Қараңғы тема",
+        hero_title: "Колледж мамандықтарының анықтамалығы",
+        hero_sub: "Толық ақпарат алу үшін мамандық карточкасын басыңыз, жадынама басып шығару үшін таңдаулыларға (⭐) қосыңыз немесе кәсіби бағдарлау тестінен өтіңіз.",
+        stat_total: "Барлық біліктіліктер",
+        stat_grant: "Мемл. грант бар",
+        stat_visible: "Қазір көрсетілген",
+        search_ph: "Код (4S...), атауы, бағасы, дағдылар бойынша іздеу...",
+        chip_all: "✨ Барлығы",
+        chip_it: "💻 IT және желілер",
+        chip_fin: "💰 Экономика және қаржы",
+        chip_law: "⚖️ Құқық",
+        chip_grant: "🎓 Грант бар",
+        chip_new: "⏳ Жаңа лицензиялар",
+        popular_badge: "🔥 Талапкерлер таңдауы",
+        views_label: "Қаралды:",
+        badge_grant_yes: "✓ Грант / келісімшарт",
+        badge_grant_no: "✕ Тек келісімшарт",
+        det_grant_yes: "✓ Грант / келісімшарт",
+        det_grant_no: "✕ Тек келісімшарт",
+        card_dur: "9-сын. —",
+        empty_title: "Ештеңе табылмады",
+        empty_sub: "Сұрауды өзгертіп көріңіз немесе басқа сүзгіні таңдаңыз.",
+        det_after9: "9-сыныптан кейін",
+        det_after11: "11-сыныптан кейін",
+        det_form: "Оқу түрі",
+        det_price: "Оқу ақысы (жылына)",
+        det_skills: "НЕГІЗГІ ДАҒДЫЛАР:",
+        btn_edit: "Өңдеу",
+        btn_delete: "Жою",
+        fav_title: "⭐ Таңдаулы мамандықтар",
+        fav_sub: "Мұнда сіз белгілеген бағдарламалар жинақталған. Оларды басып шығаруға немесе талапкер жадынамасы (PDF) ретінде сақтауға болады.",
+        fav_empty: "Таңдаулылар тізімі бос.<br>Кез келген карточканың бұрышындағы <strong>☆</strong> жұлдызшасын басыңыз.",
+        btn_clear: "Тізімді тазалау",
+        btn_clear_short: "Тазалау",
+        btn_print: "Жадынаманы жүктеу / Басып шығару (PDF)",
+        add_title: "Жаңа біліктілік",
+        edit_title: "✏️ Мамандықты өңдеу",
+        btn_cancel: "Болдырмау",
+        btn_save: "Базаға сақтау",
+        btn_save_changes: "Өзгерістерді сақтау",
+        quiz_title: "🧭 EKEB кәсіби бағдарлау тесті",
+        calc_title: "🧮 Түсу және гранттар калькуляторы",
+        calc_sub: "Мемлекеттік грантқа түсу мүмкіндігін, оқу мерзімі мен бағасын есептеу үшін сыныпты және аттестаттың орташа балын көрсетіңіз.",
+        calc_base: "Оқуға түсу базасы:",
+        calc_g9: "9-сыныптан кейін",
+        calc_g11: "11-сыныптан кейін",
+        calc_gpa: "Аттестаттың орташа балы (3.0 - 5.0):",
+        chance_high: "Грантқа түсу мүмкіндігі жоғары",
+        chance_mid: "Орташа мүмкіндік (конкурс)",
+        chance_paid: "Шекті балдан төмен / Ақылы",
+        chance_only_paid: "Тек келісімшарт",
+        docs_html: `<strong>📄 Қабылдау комиссиясына қажетті құжаттар:</strong><br>
+            • Қабылдау туралы өтініш және жеке куәлік / туу туралы куәлік (көшірме)<br>
+            • Білімі туралы құжаттың түпнұсқасы (9 немесе 11-сынып аттестаты)<br>
+            • № 075-У нысанындағы медициналық анықтама + флюорография суреті<br>
+            • 3×4 см өлшемді 4 фотосурет`,
+        btn_compare: "Салыстыру",
+        comp_title: "⚖️ Мамандықтарды салыстыру",
+        comp_rows: ["Мамандық", "Біліктілік", "Код", "Қаржыландыру", "Оқу ақысы (жылына)", "9-сыныптан кейін", "11-сыныптан кейін", "Оқу түрі", "Мәртебесі / ескертпе", "Негізгі дағдылар"],
+        q_progress: "Сұрақ",
+        q_of: "/",
+        q_back: "← Артқа",
+        q_hint: "Өзіңізге жақын нұсқаны таңдаңыз",
+        q_done: "Тест аяқталды!",
+        q_match: "Сәйкестік:",
+        q_quals: "Біліктіліктер:",
+        q_alt: "Балама бағыт (2-орын):",
+        q_show: "Анықтамалықтан көрсету",
+        q_retry: "Қайта өту"
+    },
+    en: {
+        nav_add: "Add",
+        nav_menu: "Menu",
+        menu_palette: "Color Palette",
+        pal_emerald: "Emerald",
+        pal_burgundy: "Burgundy",
+        pal_aqua: "Aqua Splash",
+        menu_glass: "Liquid Glass Style",
+        glass_lens: "🫧 Lens",
+        glass_frosted: "🌫️ Frosted",
+        menu_lang: "Language",
+        nav_fav: "Favorites",
+        nav_calc: "Grant Calculator",
+        nav_quiz: "Career Quiz (12 Qs)",
+        nav_ai: "EKEB AI Assistant",
+        admin_badge: "ADMIN",
+        admin_login: "Admin Login",
+        admin_logout: "Exit Admin Mode",
+        admin_modal_title: "🔐 Administrator Login",
+        admin_modal_sub: "Enter the administrator PIN to unlock adding, editing, and deleting specialties.",
+        btn_enter: "Login",
+        ai_title: "EKEB AI Advisor",
+        ai_status: "● Online",
+        ai_ph: "Ask about grants, tuition fees, IT...",
+        theme_light: "Light Theme",
+        theme_dark: "Dark Theme",
+        hero_title: "College Specialties Directory",
+        hero_sub: "Click any specialty card for full details, save programs to Favorites (⭐) to export an applicant memo, or take the 12-question career quiz.",
+        stat_total: "Total Qualifications",
+        stat_grant: "State Grant Available",
+        stat_visible: "Shown Now",
+        search_ph: "Search by code (4S...), title, price, skills...",
+        chip_all: "✨ All",
+        chip_it: "💻 IT & Networks",
+        chip_fin: "💰 Finance & Business",
+        chip_law: "⚖️ Law",
+        chip_grant: "🎓 State Grant",
+        chip_new: "⏳ New Licenses",
+        popular_badge: "🔥 Popular Choice",
+        views_label: "Views:",
+        badge_grant_yes: "✓ Grant / Contract",
+        badge_grant_no: "✕ Contract Only",
+        det_grant_yes: "✓ State Grant / Contract",
+        det_grant_no: "✕ Tuition Contract Only",
+        card_dur: "Gr. 9 —",
+        empty_title: "No results found",
+        empty_sub: "Try changing your search query or choosing another filter.",
+        det_after9: "After Grade 9",
+        det_after11: "After Grade 11",
+        det_form: "Study Mode",
+        det_price: "Tuition Fee (per year)",
+        det_skills: "KEY SKILLS:",
+        btn_edit: "Edit",
+        btn_delete: "Delete",
+        fav_title: "⭐ Favorite Specialties",
+        fav_sub: "Here are the programs you bookmarked. Print them or save as a clean PDF Applicant Memo.",
+        fav_empty: "Your favorites list is empty.<br>Click the <strong>☆</strong> star icon on any card to bookmark it.",
+        btn_clear: "Clear List",
+        btn_clear_short: "Clear",
+        btn_print: "Download Memo / Print (PDF)",
+        add_title: "New Qualification",
+        edit_title: "✏️ Edit Specialty",
+        btn_cancel: "Cancel",
+        btn_save: "Save to Database",
+        btn_save_changes: "Save Changes",
+        quiz_title: "🧭 EKEB Career Orientation Quiz",
+        calc_title: "🧮 Admission & Grant Calculator",
+        calc_sub: "Select your graduation grade and GPA to estimate your chances for a state grant, study duration, and tuition fees.",
+        calc_base: "Admission Base:",
+        calc_g9: "After Grade 9",
+        calc_g11: "After Grade 11",
+        calc_gpa: "Certificate GPA (3.0 to 5.0):",
+        chance_high: "High Grant Chance",
+        chance_mid: "Moderate Chance (Competitive)",
+        chance_paid: "Below Cutoff / Contract",
+        chance_only_paid: "Contract Only",
+        docs_html: `<strong>📄 Required Documents for Admission:</strong><br>
+            • Application form & copy of ID card or birth certificate<br>
+            • Original school graduation certificate (Grade 9 or 11)<br>
+            • Medical certificate Form No. 075-U + fluorography scan<br>
+            • 4 passport-size photos (3×4 cm)`,
+        btn_compare: "Compare",
+        comp_title: "⚖️ Compare Specialties",
+        comp_rows: ["Specialty", "Qualification", "Code", "Funding", "Tuition (per year)", "After Grade 9", "After Grade 11", "Study Mode", "Status / Notes", "Key Skills"],
+        q_progress: "Question",
+        q_of: "of",
+        q_back: "← Back",
+        q_hint: "Choose the option that fits you best",
+        q_done: "Quiz Completed!",
+        q_match: "Match:",
+        q_quals: "Qualifications:",
+        q_alt: "Alternative Field (2nd place):",
+        q_show: "Show in Directory",
+        q_retry: "Retake Quiz"
+    }
+};
+
+const specDictionary = {
+    "Программное обеспечение": { kz: "Бағдарламалық қамтамасыз ету", en: "Software Engineering" },
+    "Учёт и аудит": { kz: "Есеп және аудит", en: "Accounting and Audit" },
+    "Оценка": { kz: "Бағалау", en: "Valuation and Appraisal" },
+    "Вычислительная техника и информационные сети": { kz: "Есептеу техникасы және ақпараттық желілер", en: "Computer Engineering and Information Networks" },
+    "Системы информационной безопасности": { kz: "Ақпараттық қауіпсіздік жүйелері", en: "Information Security Systems" },
+    "Правоведение": { kz: "Құқықтану", en: "Jurisprudence (Law)" }
+};
+
+const qualDictionary = {
+    "Разработчик программного обеспечения": { kz: "Бағдарламалық қамтамасыз етуді әзірлеуші", en: "Software Developer" },
+    "Техник по сопровождению и тестированию ПО": { kz: "БҚ сүйемелдеу және тестілеу технигі", en: "Software Support & QA Technician" },
+    "Бухгалтер": { kz: "Бухгалтер", en: "Accountant" },
+    "Менеджер по государственным закупкам": { kz: "Мемлекеттік сатып алу жөніндегі менеджер", en: "Public Procurement Manager" },
+    "Техник-оценщик": { kz: "Техник-бағалаушы", en: "Appraisal Technician" },
+    "Техник сетевого и системного администрирования": { kz: "Желілік және жүйелік әкімшілендіру технигі", en: "Network & System Administration Technician" },
+    "Техник по информационной безопасности": { kz: "Ақпараттық қауіпсіздік жөніндегі техник", en: "Information Security Technician" },
+    "Юрист": { kz: "Заңгер", en: "Lawyer / Legal Specialist" }
+};
+
+function trSpecName(ruName) {
+    if (currentLang === 'ru' || !ruName) return ruName;
+    for (const [key, val] of Object.entries(specDictionary)) {
+        if (ruName.includes(key)) return val[currentLang] || ruName;
+    }
+    return ruName;
+}
+
+function trQualName(ruQual) {
+    if (currentLang === 'ru' || !ruQual) return ruQual;
+    return (qualDictionary[ruQual] && qualDictionary[ruQual][currentLang]) || ruQual;
+}
+
+function trDuration(dur) {
+    if (!dur || currentLang === 'ru') return dur;
+    if (currentLang === 'kz') {
+        return dur.replace('3 года 10 мес.', '3 жыл 10 ай').replace('2 года 10 мес.', '2 жыл 10 ай').replace('1 год 10 мес.', '1 жыл 10 ай');
+    }
+    if (currentLang === 'en') {
+        return dur.replace('3 года 10 мес.', '3 yrs 10 mos').replace('2 года 10 мес.', '2 yrs 10 mos').replace('1 год 10 мес.', '1 yr 10 mos');
+    }
+    return dur;
+}
+
+function trForm(form) {
+    if (!form || currentLang === 'ru') return form;
+    if (form.toLowerCase() === 'очная') {
+        return currentLang === 'kz' ? 'Күндізгі' : 'Full-time';
+    }
+    return form;
+}
+
+function updateThemeMenuLabel() {
+    const isLight = document.body.classList.contains('light-theme');
+    const dict = i18n[currentLang];
+    document.getElementById('themeIcon').innerText = isLight ? '🌙' : '☀️';
+    document.getElementById('themeLabel').innerText = isLight ? dict.theme_dark : dict.theme_light;
+}
+
+function setLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem('ekeb_lang', lang);
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+
+    const dict = i18n[lang];
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerText = dict[key];
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.placeholder = dict[key];
+    });
+
+    document.getElementById('calcDocsBox').innerHTML = dict.docs_html;
+    updateThemeMenuLabel();
+    initAiChat(true);
+
+    document.querySelectorAll('.card').forEach(card => {
+        const rawName = card.getAttribute('data-name');
+        const rawQual = card.getAttribute('data-qual');
+        const rawDur = card.getAttribute('data-dur9');
+        const hasGrant = card.getAttribute('data-grant').toLowerCase() === 'есть';
+
+        card.querySelector('.card-title').innerText = trSpecName(rawName);
+        card.querySelector('.card-qual').innerText = trQualName(rawQual);
+        card.querySelector('.card-dur').innerText = `${dict.card_dur} ${trDuration(rawDur)}`;
+        card.querySelector('.card-grant-badge').innerText = hasGrant ? dict.badge_grant_yes : dict.badge_grant_no;
+    });
+
+    updateCompareUI();
+    if (document.getElementById('calcModal').style.display === 'flex') calculateAdmission();
+    if (document.getElementById('favModal').style.display === 'flex') renderFavList();
+    if (document.getElementById('quizModal').style.display === 'flex') renderQuizStep();
+}
+
+function toggleTheme() {
+    const isLight = document.body.classList.toggle('light-theme');
+    localStorage.setItem('ekeb_theme', isLight ? 'light' : 'dark');
+    updateThemeMenuLabel();
+}
+
+if (localStorage.getItem('ekeb_theme') === 'light') {
+    document.body.classList.add('light-theme');
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    setColorPalette(currentPalette);
+    setPopupGlassMode(popupGlassMode);
+
+    const cards = document.querySelectorAll('.card');
+    let grants = 0;
+    cards.forEach(c => {
+        if (c.getAttribute('data-grant').toLowerCase() === 'есть') grants++;
+    });
+
+    animateCounter(document.getElementById('totalCount'), cards.length, 650);
+    animateCounter(document.getElementById('grantCount'), grants, 750);
+    animateCounter(document.getElementById('visibleCount'), cards.length, 650);
+
+    updatePopularBadges();
+    updateFavUI();
+    setLanguage(currentLang);
+});
+
+/* ================= ВСТРОЕННЫЙ AI-ПОМОЩНИК EKEB ================= */
+let aiChatHistory = [];
+
+const aiPromptsByLang = {
+    ru: {
+        welcome: "Привет! 👋 Я AI-консультант колледжа **EKEB**. Помогу подобрать специальность, подскажу актуальные цены (**380 000 ₸** и **420 000 ₸**), гранты и сроки обучения.",
+        chips: ["Сколько стоит обучение?", "Где есть гос. грант?", "Куда пойти в IT?", "Какие документы нужны?"]
+    },
+    kz: {
+        welcome: "Сәлем! 👋 Мен **EKEB** колледжінің AI-кеңесшісімін. Мамандық таңдауға, оқу ақысы (**380 000 ₸** және **420 000 ₸**), гранттар мен құжаттар туралы ақпарат беруге көмектесемін.",
+        chips: ["Оқу ақысы қанша?", "Қай мамандықта грант бар?", "IT бағыттары қандай?", "Қандай құжаттар керек?"]
+    },
+    en: {
+        welcome: "Hi! 👋 I am the **EKEB** AI Advisor. Ask me about tuition fees (**380,000 ₸** / **420,000 ₸**), state grants, IT vs. business tracks, or admission documents.",
+        chips: ["What are the tuition fees?", "Which programs have grants?", "Tell me about IT tracks", "Required documents"]
+    }
+};
+
+function initAiChat(reset = false) {
+    const msgBox = document.getElementById('aiMessages');
+    const chipsBox = document.getElementById('aiChips');
+    const data = aiPromptsByLang[currentLang];
+
+    if (reset || msgBox.children.length === 0) {
+        msgBox.innerHTML = '';
+        aiChatHistory = [];
+        appendAiMessage('bot', data.welcome);
+    }
+
+    chipsBox.innerHTML = data.chips.map(q =>
+        `<button type="button" class="ai-chip" onclick="sendAiQuestion('${q.replace(/'/g, "\\'")}')">${q}</button>`
+    ).join('');
+}
+
+function toggleAiChat() {
+    const win = document.getElementById('aiChatWindow');
+    const isOpen = win.classList.toggle('open');
+    if (isOpen && document.getElementById('aiMessages').children.length === 0) {
+        initAiChat();
+    }
+    if (isOpen) {
+        setTimeout(() => document.getElementById('aiInput').focus(), 100);
+    }
+}
+
+function appendAiMessage(sender, htmlText) {
+    const msgBox = document.getElementById('aiMessages');
+    const div = document.createElement('div');
+    div.className = `ai-msg ${sender}`;
+    div.innerHTML = htmlText.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+    msgBox.appendChild(div);
+    msgBox.scrollTop = msgBox.scrollHeight;
+}
+
+function handleAiSubmit(event) {
+    event.preventDefault();
+    const input = document.getElementById('aiInput');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    sendAiQuestion(text);
+}
+
+async function sendAiQuestion(question) {
+    appendAiMessage('user', question);
+
+    const msgBox = document.getElementById('aiMessages');
+    const typing = document.createElement('div');
+    typing.className = 'ai-msg bot';
+    typing.style.opacity = '0.7';
+    typing.innerText = currentLang === 'kz' ? 'Жауап дайындалуда...' : (currentLang === 'en' ? 'Thinking...' : 'Печатает...');
+    msgBox.appendChild(typing);
+    msgBox.scrollTop = msgBox.scrollHeight;
+
+    try {
+        const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: question, history: aiChatHistory, lang: currentLang })
+        });
+        const data = await res.json();
+        typing.remove();
+
+        const replyText = (!data.fallback && data.reply) ? data.reply : generateAiReply(question);
+        aiChatHistory.push({ role: 'user', text: question });
+        aiChatHistory.push({ role: 'assistant', text: replyText });
+        appendAiMessage('bot', replyText);
+    } catch (err) {
+        typing.remove();
+        appendAiMessage('bot', generateAiReply(question));
+    }
+}
+
+function generateAiReply(rawQ) {
+    const q = rawQ.toLowerCase();
+
+    const matchedSpecs = allSpecialtiesData.filter(s =>
+        (s.name && q.includes(s.name.toLowerCase().slice(0, 7))) ||
+        (s.qualification && q.includes(s.qualification.toLowerCase().slice(0, 7))) ||
+        (s.code && q.includes(s.code.toLowerCase())) ||
+        (s.skills && s.skills.toLowerCase().split(',').some(sk => sk.trim().length > 2 && q.includes(sk.trim())))
+    );
+
+    if (matchedSpecs.length > 0 && !q.includes('грант') && !q.includes('grant') && !q.includes('цен') && !q.includes('стои')) {
+        return matchedSpecs.slice(0, 2).map(s =>
+            `📌 **${trQualName(s.qualification)}** (${s.code})\n` +
+            `• ${trSpecName(s.name)}\n` +
+            `• Финансирование: **${s.grant === 'Есть' ? '✓ Грант / договор' : 'Только договор'}**\n` +
+            `• Стоимость: **${s.price || '380 000 ₸'}** в год\n` +
+            `• Срок: ${trDuration(s.duration_9)} (9 кл.) / ${trDuration(s.duration_11)} (11 кл.)`
+        ).join('\n\n');
+    }
+
+    if (q.includes('цен') || q.includes('стои') || q.includes('сколько') || q.includes('оплат') || q.includes('договор') || q.includes('ақы') || q.includes('баға') || q.includes('price') || q.includes('cost') || q.includes('fee')) {
+        const lines = allSpecialtiesData.map(s =>
+            `• **${trQualName(s.qualification)}** — **${s.price || '380 000 ₸'}** (${s.grant === 'Есть' ? 'грант / договор' : 'только договор'})`
+        ).join('\n');
+        return `💰 **Стоимость обучения по договору (в год):**\n${lines}`;
+    }
+
+    if (q.includes('грант') || q.includes('бесплат') || q.includes('бюджет') || q.includes('grant') || q.includes('тегін')) {
+        const grantList = allSpecialtiesData.filter(s => (s.grant || '').toLowerCase() === 'есть');
+        const names = grantList.map(s => `• **${trQualName(s.qualification)}** (${s.price || '380 000 ₸'})`).join('\n');
+        return `Государственный грант доступен по **${grantList.length}** квалификациям:\n${names}`;
+    }
+
+    if (q.includes('it') || q.includes('ит') || q.includes('програм') || q.includes('код') || q.includes('безопасн') || q.includes('сет')) {
+        const itList = allSpecialtiesData.filter(s => (s.code || '').startsWith('4S06'));
+        const listText = itList.map(s => `• **${trQualName(s.qualification)}** — ${s.grant === 'Есть' ? '✓ Грант / договор' : 'Только договор'} (${s.price || '420 000 ₸'})`).join('\n');
+        return `В колледже есть **${itList.length}** IT-квалификации (стоимость по договору — **420 000 ₸** в год):\n${listText}`;
+    }
+
+    if (q.includes('документ') || q.includes('справк') || q.includes('поступ') || q.includes('құжат') || q.includes('doc')) {
+        return `📄 **Документы для приёмной комиссии EKEB:**\n• Заявление и копия удостоверения личности / свидетельства о рождении\n• Подлинник аттестата (за 9 или 11 класс)\n• Медсправка формы № 075-У + снимок флюорографии\n• 4 фотографии 3×4 см`;
+    }
+
+    return `Я знаю всё о **${allSpecialtiesData.length}** квалификациях колледжа EKEB. Спроси про **цены**, **гранты**, **IT-направления**, **юриспруденцию/бухучёт** или **документы**!`;
+}
+
+/* ================= ЛОГИКА ОКНА ПОДРОБНОСТЕЙ И CRUD ================= */
+let currentDetailSpec = null;
+let currentDetailIndex = null;
+
+function openDetailModal(spec, index) {
+    currentDetailSpec = spec;
+    currentDetailIndex = index;
+    const dict = i18n[currentLang];
+
+    incrementPopularity(spec.code, 1);
+    const viewsCount = getPopularityMap()[spec.code] || 1;
+
+    document.getElementById('detCode').innerText = spec.code || '';
+    document.getElementById('detViewsBadge').innerText = `👁️ ${dict.views_label} ${viewsCount}`;
+    document.getElementById('detName').innerText = trSpecName(spec.name || '');
+    document.getElementById('detQual').innerText = trQualName(spec.qualification || '');
+    document.getElementById('detDur9').innerText = trDuration(spec.duration_9) || '—';
+    document.getElementById('detDur11').innerText = trDuration(spec.duration_11) || '—';
+    document.getElementById('detForm').innerText = trForm(spec.form) || 'Очная';
+    document.getElementById('detPrice').innerText = spec.price || '380 000 ₸';
+    document.getElementById('detDesc').innerText = spec.description || '';
+
+    const grantEl = document.getElementById('detGrant');
+    if ((spec.grant || '').toLowerCase() === 'есть') {
+        grantEl.className = 'badge grant-yes';
+        grantEl.innerText = dict.det_grant_yes;
+    } else {
+        grantEl.className = 'badge grant-no';
+        grantEl.innerText = dict.det_grant_no;
+    }
+
+    const statusWrap = document.getElementById('detStatusWrap');
+    if (spec.status) {
+        const isWait = spec.status.includes('пока нет') || spec.status.includes('стадии');
+        statusWrap.innerHTML = `<div class="status-box ${isWait ? 'status-wait' : 'status-ok'}">${isWait ? '⏳' : '🛡️'} ${spec.status}</div>`;
+    } else {
+        statusWrap.innerHTML = '';
+    }
+
+    const skillsWrap = document.getElementById('detSkills');
+    skillsWrap.innerHTML = '';
+    if (spec.skills) {
+        spec.skills.split(',').forEach(s => {
+            const span = document.createElement('span');
+            span.className = 'skill-pill';
+            span.innerText = s.trim();
+            skillsWrap.appendChild(span);
+        });
+    }
+
+    document.getElementById('detailModal').style.display = 'flex';
+}
+
+function openEditSpecModal() {
+    if (!isAdmin || currentDetailIndex === null || !currentDetailSpec) return;
+
+    document.getElementById('detailModal').style.display = 'none';
+    document.getElementById('editForm').action = `/edit/${currentDetailIndex}`;
+    document.getElementById('editCode').value = currentDetailSpec.code || '';
+    document.getElementById('editName').value = currentDetailSpec.name || '';
+    document.getElementById('editQual').value = currentDetailSpec.qualification || '';
+    document.getElementById('editDur9').value = currentDetailSpec.duration_9 || '';
+    document.getElementById('editDur11').value = currentDetailSpec.duration_11 || '';
+    document.getElementById('editFormInput').value = currentDetailSpec.form || '';
+    document.getElementById('editGrant').value = currentDetailSpec.grant || '';
+    document.getElementById('editPrice').value = currentDetailSpec.price || '380 000 ₸';
+    document.getElementById('editSkills').value = currentDetailSpec.skills || '';
+    document.getElementById('editDesc').value = currentDetailSpec.description || '';
+
+    document.getElementById('editModal').style.display = 'flex';
+}
+
+function confirmDeleteSpec() {
+    if (!isAdmin || currentDetailIndex === null || !currentDetailSpec) return;
+    if (!confirm(`Удалить квалификацию «${currentDetailSpec.qualification}»?`)) return;
+
+    const form = document.getElementById('deleteForm');
+    form.action = `/delete/${currentDetailIndex}`;
+    form.submit();
+}
+
+function filterCards() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const cards = document.querySelectorAll('.card');
+    let visible = 0;
+
+    cards.forEach(card => {
+        const searchText = (
+            card.getAttribute('data-search') + ' ' +
+            card.querySelector('.card-title').innerText + ' ' +
+            card.querySelector('.card-qual').innerText
+        ).toLowerCase();
+        const cardName = card.getAttribute('data-name').toLowerCase();
+        const cardCode = (card.getAttribute('data-code') || '').toLowerCase();
+        const cardStatus = (card.getAttribute('data-status') || '').toLowerCase();
+        const hasGrant = card.getAttribute('data-grant').toLowerCase() === 'есть';
+
+        const matchesQuery = searchText.includes(query);
+        const matchesOverride = !activeCategoryOverride || cardName.includes(activeCategoryOverride.toLowerCase());
+
+        let matchesChip = true;
+        if (activeQuickChip === 'it') {
+            matchesChip = cardCode.includes('06');
+        } else if (activeQuickChip === 'finance') {
+            matchesChip = cardName.includes('учёт') || cardName.includes('оценка');
+        } else if (activeQuickChip === 'law') {
+            matchesChip = cardName.includes('право');
+        } else if (activeQuickChip === 'grant') {
+            matchesChip = hasGrant;
+        } else if (activeQuickChip === 'new') {
+            matchesChip = cardStatus.includes('стадии');
+        }
+
+        if (matchesQuery && matchesOverride && matchesChip) {
+            card.style.display = 'flex';
+            visible++;
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    document.getElementById('visibleCount').innerText = visible;
+    document.getElementById('emptyState').style.display = (visible === 0) ? 'block' : 'none';
+}
+
+/* ================= ЛОГИКА ИЗБРАННОГО И ЭКСПОРТА ПАМЯТКИ ================= */
+let favCodes = JSON.parse(localStorage.getItem('ekeb_favorites') || '[]');
+
+function toggleFavorite(event, spec) {
+    event.stopPropagation();
+    const idx = favCodes.indexOf(spec.code);
+    if (idx > -1) {
+        favCodes.splice(idx, 1);
+    } else {
+        favCodes.push(spec.code);
+        incrementPopularity(spec.code, 3);
+    }
+    localStorage.setItem('ekeb_favorites', JSON.stringify(favCodes));
+    updateFavUI();
+}
+
+function updateFavUI() {
+    document.getElementById('favHeaderCount').innerText = favCodes.length;
+    const dot = document.getElementById('menuFavDot');
+    dot.innerText = favCodes.length;
+    dot.classList.toggle('visible', favCodes.length > 0);
+
+    document.querySelectorAll('.fav-btn').forEach(btn => {
+        const code = btn.getAttribute('data-code');
+        const isFav = favCodes.includes(code);
+        btn.classList.toggle('active', isFav);
+        btn.innerText = isFav ? '⭐' : '☆';
+    });
+}
+
+function openFavModal() {
+    renderFavList();
+    document.getElementById('favModal').style.display = 'flex';
+}
+
+function renderFavList() {
+    const body = document.getElementById('favListBody');
+    const actionsBar = document.getElementById('favActionsBar');
+    const dict = i18n[currentLang];
+    const favSpecs = allSpecialtiesData.filter(s => favCodes.includes(s.code));
+
+    if (favSpecs.length === 0) {
+        body.innerHTML = `
+            <div style="text-align:center; padding:30px 15px; color:var(--text-secondary); border:1px dashed rgba(255,255,255,0.28); border-radius:16px;">
+                ${dict.fav_empty}
+            </div>
+        `;
+        actionsBar.style.display = 'none';
+        return;
+    }
+
+    actionsBar.style.display = 'flex';
+    body.innerHTML = favSpecs.map(spec => `
+        <div class="calc-result-item">
+            <div>
+                <div style="font-size:11.5px; color:var(--qual-color); font-family:monospace; font-weight:700;">
+                    ${spec.code} • ${spec.grant === 'Есть' ? dict.badge_grant_yes : dict.badge_grant_no} • <span style="color:#fde047;">${spec.price || '380 000 ₸'}</span>
+                </div>
+                <div style="font-weight:700; font-size:14.5px; margin:2px 0;">${trQualName(spec.qualification)}</div>
+                <div style="font-size:12px; color:var(--text-secondary);">
+                    ${trSpecName(spec.name)} • ${dict.det_after9}: ${trDuration(spec.duration_9)}
+                </div>
+            </div>
+            <button type="button" class="btn btn-danger" style="padding:6px 10px; height:auto;" onclick="removeFav('${spec.code}')">✕</button>
+        </div>
+    `).join('');
+}
+
+function removeFav(code) {
+    favCodes = favCodes.filter(c => c !== code);
+    localStorage.setItem('ekeb_favorites', JSON.stringify(favCodes));
+    updateFavUI();
+    renderFavList();
+}
+
+function clearFavorites() {
+    favCodes = [];
+    localStorage.setItem('ekeb_favorites', JSON.stringify(favCodes));
+    updateFavUI();
+    renderFavList();
+}
+
+function printApplicantMemo() {
+    const favSpecs = allSpecialtiesData.filter(s => favCodes.includes(s.code));
+    if (favSpecs.length === 0) return;
+    const dict = i18n[currentLang];
+
+    const printWin = window.open('', '_blank', 'width=850,height=700');
+    const itemsHtml = favSpecs.map((spec, i) => `
+        <div style="border:1px solid #cbd5e1; border-radius:10px; padding:14px 18px; margin-bottom:14px; page-break-inside:avoid;">
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:#0f766e; font-weight:700; margin-bottom:4px;">
+                <span>${i + 1}. ${spec.code}</span>
+                <span>${spec.grant === 'Есть' ? dict.det_grant_yes : dict.det_grant_no} • ${spec.price || '380 000 ₸'}</span>
+            </div>
+            <div style="font-size:17px; font-weight:800; color:#0f172a; margin-bottom:2px;">${trQualName(spec.qualification)}</div>
+            <div style="font-size:13.5px; color:#334155; font-weight:600; margin-bottom:8px;">${trSpecName(spec.name)}</div>
+            <div style="font-size:13px; color:#475569; margin-bottom:6px;">
+                <strong>Срок:</strong> ${dict.det_after9} — ${trDuration(spec.duration_9)} | ${dict.det_after11} — ${trDuration(spec.duration_11)} (${trForm(spec.form)})
+            </div>
+            <div style="font-size:12.5px; color:#334155;"><strong>Skills:</strong> ${spec.skills}</div>
+        </div>
+    `).join('');
+
+    printWin.document.write(`
+        <!DOCTYPE html>
+        <html lang="${currentLang}">
+        <head>
+            <meta charset="UTF-8">
+            <title>EKEB Applicant Memo</title>
+            <style>
+                body { font-family: 'Inter', Arial, sans-serif; color: #0f172a; padding: 32px; max-width: 780px; margin: 0 auto; }
+                h1 { font-size: 22px; color: #0f172a; margin-bottom: 4px; }
+                .sub { font-size: 13px; color: #64748b; margin-bottom: 22px; border-bottom: 2px solid #0f766e; padding-bottom: 12px; }
+                .docs { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 18px; margin-top: 20px; font-size: 13px; line-height: 1.6; }
+            </style>
+        </head>
+        <body>
+            <h1>EKEB SPECIALTIES — Applicant Memo</h1>
+            <div class="sub">${new Date().toLocaleDateString()}</div>
+            ${itemsHtml}
+            <div class="docs">${dict.docs_html}</div>
+            <script>window.onload = function() { window.print(); };<\/script>
+        </body>
+        </html>
+    `);
+    printWin.document.close();
+}
+
+/* ================= ЛОГИКА ПРОФОРИЕНТАЦИОННОГО ТЕСТА (RU / KZ / EN) ================= */
+const specialtiesInfo = {
+    "Программное обеспечение": {
+        ru: { title: "Программное обеспечение", quals: "Разработчик ПО / Техник по сопровождению и тестированию ПО", desc: "Тебе подходит создание цифровых продуктов: ты умеешь мыслить алгоритмами, любишь разбираться, как устроены приложения и сайты изнутри." },
+        kz: { title: "Бағдарламалық қамтамасыз ету", quals: "БҚ әзірлеушісі / Тестілеу технигі (QA)", desc: "Саған цифрлық өнімдер жасау сай келеді: алгоритмдермен ойлай аласың, қосымшалар мен сайттардың қалай жұмыс істейтінін зерттегенді ұнатасың." },
+        en: { title: "Software Engineering", quals: "Software Developer / Software Support & QA Technician", desc: "Creating digital products suits you best: you think algorithmically and enjoy building websites, apps, and modern software." }
+    },
+    "Вычислительная техника": {
+        ru: { title: "Вычислительная техника и информационные сети", quals: "Техник сетевого и системного администрирования", desc: "Тебе близка инженерная сторона IT: настройка серверов, локальных сетей, операционных систем и компьютерного «железа»." },
+        kz: { title: "Есептеу техникасы және ақпараттық желілер", quals: "Желілік және жүйелік әкімшілендіру технигі", desc: "Саған IT-дің инженерлік жағы жақын: серверлерді, жергілікті желілерді және компьютерлік техниканы баптау." },
+        en: { title: "Computer Engineering & Networks", quals: "Network & System Administrator", desc: "The hardware and infrastructure side of IT fits you: configuring servers, local networks, OS, and keeping systems running smoothly." }
+    },
+    "информационной безопасности": {
+        ru: { title: "Системы информационной безопасности", quals: "Техник по информационной безопасности", desc: "У тебя аналитический склад ума и высокая внимательность: тебе интересно искать уязвимости и защищать сети от взломов." },
+        kz: { title: "Ақпараттық қауіпсіздік жүйелері", quals: "Ақпараттық қауіпсіздік жөніндегі техник", desc: "Сенде аналитикалық ойлау мен мұқияттылық бар: осал тұстарды табу және желілерді шабуылдардан қорғау қызықты." },
+        en: { title: "Information Security Systems", quals: "Information Security Technician", desc: "You have sharp analytical focus: finding vulnerabilities, defending networks against breaches, and protecting sensitive data." }
+    },
+    "Учёт и аудит": {
+        ru: { title: "Учёт и аудит", quals: "Бухгалтер (бухгалтер-кассир + бухгалтер) / Менеджер по госзакупкам", desc: "Ты дружишь с цифрами, любишь порядок в расчетах и документах. Тебе подойдёт управление финансами и госзакупками." },
+        kz: { title: "Есеп және аудит", quals: "Бухгалтер / Мемлекеттік сатып алу менеджері", desc: "Сандармен жақсы жұмыс істейсің, есеп-қисап пен құжаттарда тәртіпті ұнатасың. Қаржы мен тендерлерді басқару саған сай келеді." },
+        en: { title: "Accounting and Audit", quals: "Accountant / Public Procurement Manager", desc: "You are great with numbers and structured records. Managing company finances, taxes, and public tenders fits you well." }
+    },
+    "Оценка": {
+        ru: { title: "Оценка", quals: "Техник-оценщик", desc: "Тебе нравится анализировать рынок, сравнивать объекты и определять реальную стоимость недвижимости, авто или бизнеса." },
+        kz: { title: "Бағалау", quals: "Техник-бағалаушы", desc: "Нарықты талдау, нысандарды салыстыру және жылжымайтын мүлік, көлік немесе бизнестің нақты құнын анықтау ұнайды." },
+        en: { title: "Valuation and Appraisal", quals: "Appraisal Technician", desc: "You enjoy analyzing market trends and calculating the real market value of real estate, vehicles, and businesses." }
+    },
+    "Правоведение": {
+        ru: { title: "Правоведение", quals: "Юрист", desc: "У тебя сильная логика, развитая речь и чувство справедливости. Тебе подойдёт работа с законами, договорами и защита прав." },
+        kz: { title: "Құқықтану", quals: "Заңгер", desc: "Сенде мықты логика, шешендік және әділдік сезімі бар. Заңдармен, келісімшарттармен жұмыс істеу және құқық қорғау саған сай келеді." },
+        en: { title: "Jurisprudence (Law)", quals: "Lawyer / Legal Specialist", desc: "You possess strong logic, persuasive communication, and a sense of fairness. Working with laws, contracts, and legal defense suits you." }
+    }
+};
+
+const quizQuestions = [
+    {
+        q: { ru: "1. Если бы у тебя было свободное окно между парами, чем бы занялся?", kz: "1. Сабақтар арасында бос уақытың болса, немен айналысар едің?", en: "1. If you had a free break between classes, what would you do?" },
+        options: [
+            { text: { ru: "Покопался бы в настройках телефона, нового софта или пописал код", kz: "Телефон баптауларын, жаңа бағдарламаларды қарап немесе код жазар едім", en: "Explore new apps, tweak settings, or write some code" }, scores: { "Программное обеспечение": 3 } },
+            { text: { ru: "Помог бы кому-нибудь починить ноут или настроить Wi-Fi", kz: "Біреуге ноутбук жөндеуге немесе Wi-Fi баптауға көмектесер едім", en: "Help someone fix a laptop or configure Wi-Fi" }, scores: { "Вычислительная техника": 3 } },
+            { text: { ru: "Почитал бы про киберугрозы, взломы или приватность в сети", kz: "Киберқауіптер, бұзулар немесе желідегі қауіпсіздік туралы оқыр едім", en: "Read about cyber threats, hacks, or online privacy" }, scores: { "информационной безопасности": 3 } },
+            { text: { ru: "Поболтал бы с ребятами, поспорил на интересную тему или почитал новости", kz: "Достармен сөйлесіп, қызықты тақырыпта пікірталасар едім", en: "Chat with friends, debate an interesting topic, or read the news" }, scores: { "Правоведение": 2, "Оценка": 1, "Учёт и аудит": 1 } }
+        ]
+    },
+    {
+        q: { ru: "2. Представь, что вы с друзьями делаете общий проект или ивент. Какая роль твоя?", kz: "2. Достарыңмен ортақ жоба немесе іс-шара ұйымдастырып жатырсыңдар. Сенің рөлің қандай?", en: "2. Imagine organizing a group project or event with friends. What is your role?" },
+        options: [
+            { text: { ru: "Сделаю сайт, бот или оформление в цифре", kz: "Сайт, бот немесе цифрлық безендіру жасаймын", en: "Build a website, bot, or digital design" }, scores: { "Программное обеспечение": 3 } },
+            { text: { ru: "Настрою технику, звук, проектор и интернет, чтобы ничего не упало", kz: "Техниканы, дыбысты, проектор мен интернетті баптаймын", en: "Set up hardware, sound, projector, and internet" }, scores: { "Вычислительная техника": 3 } },
+            { text: { ru: "Посчитаю общий бюджет, кто сколько скидывается и на что потратить", kz: "Ортақ бюджетті есептеп, шығындарды бақылаймын", en: "Calculate the shared budget and track expenses" }, scores: { "Учёт и аудит": 3, "Оценка": 1 } },
+            { text: { ru: "Договорюсь с площадкой и прослежу, чтобы никто нас не подвёл по условиям", kz: "Орынмен келісіп, барлық шарттардың сақталуын қадағалаймын", en: "Negotiate with the venue and make sure all terms are honored" }, scores: { "Правоведение": 3, "Оценка": 1 } }
+        ]
+    },
+    {
+        q: { ru: "3. Что тебе проще и приятнее делать?", kz: "3. Саған не істеу оңайырақ әрі жағымдырақ?", en: "3. What feels easier and more enjoyable for you to do?" },
+        options: [
+            { text: { ru: "Придумывать, как сделать удобную кнопку, меню или фичу в приложении", kz: "Қосымшада ыңғайлы батырма, мәзір немесе функция ойлап табу", en: "Design a convenient feature, button, or menu in an app" }, scores: { "Программное обеспечение": 3 } },
+            { text: { ru: "Разбираться, почему техника шумит, греется или не подключается к сети", kz: "Техниканың неге қызып тұрғанын немесе желіге қосылмайтынын анықтау", en: "Troubleshoot why hardware overheats or won't connect" }, scores: { "Вычислительная техника": 3 } },
+            { text: { ru: "Сравнивать цены, искать выгодные предложения и прикидывать реальную стоимость", kz: "Бағаларды салыстырып, тиімді ұсыныстар мен нақты құнды анықтау", en: "Compare prices and estimate real market value" }, scores: { "Оценка": 3, "Учёт и аудит": 1 } },
+            { text: { ru: "Наводить порядок в списках, таблицах и следить, чтобы всё сходилось", kz: "Тізімдер мен кестелерді ретке келтіріп, есепті дәл шығару", en: "Organize lists and spreadsheets so every number adds up" }, scores: { "Учёт и аудит": 3, "Правоведение": 1 } }
+        ]
+    },
+    {
+        q: { ru: "4. Какой контент в TikTok или на YouTube ты скорее досмотришь до конца?", kz: "4. TikTok немесе YouTube-та қандай контентті соңына дейін көресің?", en: "4. Which TikTok or YouTube video are you most likely to watch till the end?" },
+        options: [
+            { text: { ru: "Как с нуля сделали игру, сайт или крутую нейросеть", kz: "Нөлден бастап ойын, сайт немесе нейрожелі қалай жасалғаны туралы", en: "How someone built a game, website, or AI from scratch" }, scores: { "Программное обеспечение": 3 } },
+            { text: { ru: "Сборки мощных ПК, обзоры гаджетов и настройку серверов", kz: "Қуатты ДК жинау, гаджеттерге шолу және серверлерді баптау", en: "Custom PC builds, gadget reviews, and server setups" }, scores: { "Вычислительная техника": 3 } },
+            { text: { ru: "Истории про хакеров, защиту данных и цифровую безопасность", kz: "Хакерлер, деректерді қорғау және цифрлық қауіпсіздік оқиғалары", en: "Stories about hackers, data protection, and cybersecurity" }, scores: { "информационной безопасности": 3 } },
+            { text: { ru: "Разборы реальных споров, законов или кейсов про деньги и бизнес", kz: "Нақты дауларды, заңдарды немесе бизнес пен ақша кейстерін талдау", en: "Breakdowns of real legal disputes, laws, or business cases" }, scores: { "Правоведение": 2, "Учёт и аудит": 1, "Оценка": 1 } }
+        ]
+    },
+    {
+        q: { ru: "5. Как ты относишься к цифрам и расчётам?", kz: "5. Сандар мен есептеулерге көзқарасың қандай?", en: "5. How do you feel about numbers and calculations?" },
+        options: [
+            { text: { ru: "Нормально, если это логика и формулы в коде", kz: "Егер бұл кодтағы логика мен формулалар болса — жақсы", en: "Great, if it is logic and formulas inside code" }, scores: { "Программное обеспечение": 3, "информационной безопасности": 1 } },
+            { text: { ru: "Люблю, когда всё чётко: дебет, кредит, таблицы и понятный бюджет", kz: "Бәрі нақты болғанды ұнатамын: кестелер, есеп және түсінікті бюджет", en: "Love clarity: spreadsheets, accounting, and clear budgets" }, scores: { "Учёт и аудит": 3 } },
+            { text: { ru: "Интересно прикидывать, сколько стоит квартира, машина или бизнес", kz: "Пәтер, көлік немесе бизнестің қанша тұратынын есептеу қызық", en: "Enjoy estimating how much an apartment, car, or business costs" }, scores: { "Оценка": 3 } },
+            { text: { ru: "Предпочитаю больше работать со словами, людьми и правилами", kz: "Сандардан гөрі сөздермен, адамдармен және ережелермен жұмыс істеген ұнайды", en: "Prefer working with words, people, and rules rather than numbers" }, scores: { "Правоведение": 3 } }
+        ]
+    },
+    {
+        q: { ru: "6. Если в новой игре или приложении ты нашёл баг, что сделаешь?", kz: "6. Жаңа ойында немесе қосымшада қате (баг) тапсаң, не істейсің?", en: "6. If you find a bug in a new game or app, what do you do?" },
+        options: [
+            { text: { ru: "Попробую понять, как разработчики это написали и почему оно сломалось", kz: "Әзірлеушілер оны қалай жазғанын және неге бұзылғанын түсінуге тырысамын", en: "Try to figure out how developers coded it and why it broke" }, scores: { "Программное обеспечение": 3 } },
+            { text: { ru: "Проверю, можно ли через эту дыру обойти защиту или получить доступ", kz: "Осы олқылық арқылы қорғанысты айналып өтуге бола ма, соны тексеремін", en: "Check if this flaw allows bypassing security or access controls" }, scores: { "информационной безопасности": 3 } },
+            { text: { ru: "Перезапущу, почищу кэш или проверю настройки системы", kz: "Қайта қосамын, кэшті тазалаймын немесе жүйе баптауларын тексеремін", en: "Restart, clear cache, or inspect system settings" }, scores: { "Вычислительная техника": 3 } },
+            { text: { ru: "Просто напишу в поддержку или верну деньги, если сервис платный", kz: "Қолдау қызметіне жазамын немесе ақылы болса ақшаны қайтарамын", en: "Message support or request a refund if it's a paid service" }, scores: { "Правоведение": 2, "Учёт и аудит": 1 } }
+        ]
+    },
+    {
+        q: { ru: "7. Какая атмосфера на будущей работе тебе ближе?", kz: "7. Болашақ жұмыстағы қандай атмосфера саған жақынырақ?", en: "7. What kind of future work environment appeals to you most?" },
+        options: [
+            { text: { ru: "Свободный график, ноутбук, наушники и задачи по разработке", kz: "Еркін кесте, ноутбук, құлаққап және бағдарламалау тапсырмалары", en: "Flexible schedule, laptop, headphones, and coding tasks" }, scores: { "Программное обеспечение": 3 } },
+            { text: { ru: "Движ: ездить по объектам, смотреть недвижимость или авто, общаться с людьми", kz: "Қозғалыс: нысандарға бару, жылжымайтын мүлік не көлік қарау, адамдармен сөйлесу", en: "Active fieldwork: visiting properties or cars and meeting clients" }, scores: { "Оценка": 3 } },
+            { text: { ru: "Офис или компания, где от тебя зависит стабильность всех компьютеров и сетей", kz: "Барлық компьютерлер мен желілердің тұрақтылығы саған байланысты кеңсе", en: "A company where all computers and networks rely on you" }, scores: { "Вычислительная техника": 2, "информационной безопасности": 2 } },
+            { text: { ru: "Серьёзная работа с документами, договорами, финансами или защитой прав", kz: "Құжаттармен, келісімшарттармен, қаржымен немесе құқық қорғаумен байыпты жұмыс", en: "Structured work with contracts, finances, or legal protection" }, scores: { "Правоведение": 2, "Учёт и аудит": 2 } }
+        ]
+    },
+    {
+        q: { ru: "8. Что из этого кажется тебе самым интересным навыком?", kz: "8. Осылардың қайсысы саған ең қызықты дағды болып көрінеді?", en: "8. Which of these skills sounds the most exciting to master?" },
+        options: [
+            { text: { ru: "Уметь самому написать сайт или мобильное приложение", kz: "Өз бетіңше сайт немесе мобильді қосымша жаза білу", en: "Building a website or mobile app from scratch" }, scores: { "Программное обеспечение": 3 } },
+            { text: { ru: "Уметь защитить любую систему от взлома и утечки данных", kz: "Кез келген жүйені бұзудан және деректердің таралуынан қорғай білу", en: "Protecting any system from hacks and data leaks" }, scores: { "информационной безопасности": 3 } },
+            { text: { ru: "Знать свои права и уметь грамотно составить любой договор", kz: "Өз құқықтарыңды білу және кез келген келісімшартты сауатты құрастыру", en: "Knowing the law and drafting airtight contracts" }, scores: { "Правоведение": 3 } },
+            { text: { ru: "Уметь управлять деньгами компании, закупками или оценивать имущество", kz: "Компания қаржысын, сатып алуларды басқару немесе мүлікті бағалау", en: "Managing company finances, procurement, or asset valuation" }, scores: { "Учёт и аудит": 2, "Оценка": 2 } }
+        ]
+    },
+    {
+        q: { ru: "9. На каких предметах в школе тебе было интереснее всего?", kz: "9. Мектепте қай пәндер саған қызықтырақ болды?", en: "9. Which school subjects did you find most engaging?" },
+        options: [
+            { text: { ru: "Информатика и алгебра", kz: "Информатика және алгебра", en: "Computer Science & Algebra" }, scores: { "Программное обеспечение": 3, "информационной безопасности": 1 } },
+            { text: { ru: "Физика и информатика", kz: "Физика және информатика", en: "Physics & Computer Science" }, scores: { "Вычислительная техника": 3 } },
+            { text: { ru: "История, право и обществознание", kz: "Тарих, құқық негіздері және қоғамтану", en: "History, Law & Social Studies" }, scores: { "Правоведение": 3 } },
+            { text: { ru: "Математика и география", kz: "Математика және география", en: "Mathematics & Geography" }, scores: { "Учёт и аудит": 2, "Оценка": 2 } }
+        ]
+    },
+    {
+        q: { ru: "10. Друг просит помочь выбрать ноутбук или смартфон. Твои действия?", kz: "10. Досың ноутбук немесе смартфон таңдауға көмек сұрады. Сенің әрекетің?", en: "10. A friend asks you to help pick a laptop or smartphone. What do you do?" },
+        options: [
+            { text: { ru: "Сравню процессоры, оперативку и посмотрю, как он потянет софт и игры", kz: "Процессорлар мен ЖЖҚ-ны салыстырып, бағдарламаларды қалай тартатынын қараймын", en: "Compare CPUs, RAM, and performance for software and games" }, scores: { "Вычислительная техника": 3, "Программное обеспечение": 1 } },
+            { text: { ru: "Проанализирую рынок, сравню цены у разных продавцов и найду лучший вариант", kz: "Нарықты талдап, әртүрлі сатушылардың бағасын салыстырып, ең тиімдісін табамын", en: "Analyze market prices across sellers to find the best value" }, scores: { "Оценка": 3, "Учёт и аудит": 1 } },
+            { text: { ru: "Предупрежу про безопасность, надёжность системы и защиту данных", kz: "Қауіпсіздік, жүйенің сенімділігі және деректерді қорғау туралы ескертемін", en: "Check system security, reliability, and privacy protection" }, scores: { "информационной безопасности": 3 } },
+            { text: { ru: "Напомню проверить гарантию, чек и условия возврата", kz: "Кепілдікті, чекті және қайтару шарттарын тексеруді еске саламын", en: "Remind them to check warranty terms, receipt, and return policy" }, scores: { "Правоведение": 3 } }
+        ]
+    },
+    {
+        q: { ru: "11. Как ты обычно реагируешь, если кто-то пытается схитрить или нарушить правила?", kz: "11. Біреу қулық жасауға немесе ережені бұзуға тырысса, қалай әрекет етесің?", en: "11. How do you usually react if someone tries to bend or break the rules?" },
+        options: [
+            { text: { ru: "Сразу замечаю нестыковки и могу аргументированно поставить на место", kz: "Сәйкессіздіктерді бірден байқап, дәлелмен орнына қоя аламын", en: "Spot inconsistencies right away and argue my point clearly" }, scores: { "Правоведение": 3 } },
+            { text: { ru: "Вижу, где система уязвима, и думаю, как перекрыть эту лазейку", kz: "Жүйенің осал тұсын көріп, оны қалай жабуға болатынын ойлаймын", en: "See the loophole in the system and think how to patch it" }, scores: { "информационной безопасности": 3 } },
+            { text: { ru: "Быстро замечу, если кто-то ошибся в расчётах или пытается обсчитать", kz: "Біреу есептен қателессе немесе алдағысы келсе, тез байқаймын", en: "Quickly notice if someone miscalculated or tried to overcharge" }, scores: { "Учёт и аудит": 2, "Оценка": 2 } },
+            { text: { ru: "Мне проще заниматься своими задачами и не лезть в споры", kz: "Өз тапсырмаларыммен айналысып, дауға араласпаған оңайырақ", en: "Prefer focusing on my own tasks rather than getting into arguments" }, scores: { "Программное обеспечение": 2, "Вычислительная техника": 2 } }
+        ]
+    },
+    {
+        q: { ru: "12. Какой результат своей работы тебе приятнее всего видеть?", kz: "12. Өз жұмысыңның қандай нәтижесін көру саған ең жағымды?", en: "12. Which result of your work is most satisfying to see?" },
+        options: [
+            { text: { ru: "Готовый сайт, программа или приложение, которым пользуются люди", kz: "Адамдар қолданатын дайын сайт, бағдарлама немесе қосымша", en: "A finished website, program, or app that people actually use" }, scores: { "Программное обеспечение": 3 } },
+            { text: { ru: "Когда вся техника, интернет и защита в офисе работают как часы", kz: "Кеңседегі барлық техника, интернет және қорғаныс сағаттай жұмыс істегенде", en: "All hardware, networks, and security running like clockwork" }, scores: { "Вычислительная техника": 2, "информационной безопасности": 2 } },
+            { text: { ru: "Точный отчёт, проведённый тендер или честная оценка объекта", kz: "Дәл есеп, өткізілген тендер немесе нысанның әділ бағасы", en: "An accurate financial report, completed tender, or fair valuation" }, scores: { "Учёт и аудит": 2, "Оценка": 2 } },
+            { text: { ru: "Выигранный спор, защищённые права человека или грамотный контракт", kz: "Жеңілген дау, қорғалған адам құқығы немесе сауатты келісімшарт", en: "A won legal case, protected rights, or a well-crafted contract" }, scores: { "Правоведение": 3 } }
+        ]
+    }
+];
+
+let currentStep = 0;
+let userAnswers = [];
+
+function openQuiz() {
+    currentStep = 0;
+    userAnswers = [];
+    renderQuizStep();
+    document.getElementById('quizModal').style.display = 'flex';
+}
+
+function renderQuizStep() {
+    const body = document.getElementById('quizBody');
+    const dict = i18n[currentLang];
+    const total = quizQuestions.length;
+
+    if (currentStep >= total) {
+        showQuizResult();
+        return;
+    }
+
+    const qObj = quizQuestions[currentStep];
+    const percent = Math.round(((currentStep) / total) * 100);
+    const letters = ["A", "B", "C", "D"];
+
+    let html = `
+        <div class="progress-wrap">
+            <div class="progress-info">
+                <span>${dict.q_progress} ${currentStep + 1} ${dict.q_of} ${total}</span>
+                <span>${percent}%</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: ${percent}%"></div>
+            </div>
+        </div>
+        <div class="quiz-question-text">${qObj.q[currentLang]}</div>
+    `;
+
+    qObj.options.forEach((opt, idx) => {
+        html += `
+            <button class="quiz-option" onclick="selectAnswer(${idx})">
+                <span class="quiz-letter">${letters[idx]}</span>
+                <span>${opt.text[currentLang]}</span>
+            </button>
+        `;
+    });
+
+    html += `
+        <div class="quiz-nav">
+            ${currentStep > 0
+                ? `<button class="btn" style="background:rgba(255,255,255,0.12); color:inherit; padding:8px 14px;" onclick="prevQuizStep()">${dict.q_back}</button>`
+                : `<span></span>`
+            }
+            <span style="font-size:12px; color:var(--text-secondary);">${dict.q_hint}</span>
+        </div>
+    `;
+
+    body.innerHTML = html;
+}
+
+function selectAnswer(optionIndex) {
+    userAnswers[currentStep] = optionIndex;
+    currentStep++;
+    renderQuizStep();
+}
+
+function prevQuizStep() {
+    if (currentStep > 0) {
+        currentStep--;
+        renderQuizStep();
+    }
+}
+
+function showQuizResult() {
+    const dict = i18n[currentLang];
+    const totals = {
+        "Программное обеспечение": 0,
+        "Вычислительная техника": 0,
+        "информационной безопасности": 0,
+        "Учёт и аудит": 0,
+        "Оценка": 0,
+        "Правоведение": 0
+    };
+
+    userAnswers.forEach((optIdx, qIdx) => {
+        const selectedOpt = quizQuestions[qIdx].options[optIdx];
+        if (selectedOpt && selectedOpt.scores) {
+            for (const [cat, pts] of Object.entries(selectedOpt.scores)) {
+                totals[cat] = (totals[cat] || 0) + pts;
+            }
+        }
+    });
+
+    const sorted = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+    const bestKey = sorted[0][0];
+    const bestScore = sorted[0][1];
+    const secondKey = sorted[1][0];
+
+    const bestSpec = specialtiesInfo[bestKey][currentLang];
+    const secondSpec = specialtiesInfo[secondKey][currentLang];
+    const matchPercent = Math.min(98, Math.max(68, Math.round((bestScore / 32) * 100)));
+
+    document.getElementById('quizBody').innerHTML = `
+        <div class="progress-wrap">
+            <div class="progress-info">
+                <span>${dict.q_done}</span>
+                <span>100%</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: 100%"></div>
+            </div>
+        </div>
+
+        <div class="result-card">
+            <span class="match-badge">${dict.q_match} ${matchPercent}%</span>
+            <h4 style="font-size:19px; color:var(--text-primary); margin-bottom:4px;">${bestSpec.title}</h4>
+            <div style="font-size:13.5px; color:var(--qual-color); font-weight:600; margin-bottom:10px;">${dict.q_quals} ${bestSpec.quals}</div>
+            <p style="font-size:13.5px; line-height:1.55; color:var(--text-primary);">${bestSpec.desc}</p>
+        </div>
+
+        <div class="secondary-result">
+            <strong style="color:var(--qual-color);">${dict.q_alt}</strong><br>
+            ${secondSpec.title} (${secondSpec.quals})
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" style="flex:1;" onclick="applyQuizResult('${bestKey}')">${dict.q_show}</button>
+            <button class="btn btn-quiz" onclick="openQuiz()">${dict.q_retry}</button>
+        </div>
+    `;
+}
+
+function applyQuizResult(category) {
+    document.getElementById('quizModal').style.display = 'none';
+    document.getElementById('searchInput').value = '';
+    activeQuickChip = 'custom';
+    activeCategoryOverride = category;
+    document.querySelectorAll('.quick-chip').forEach(btn => btn.classList.remove('active'));
+    filterCards();
+}
+
+/* ================= ЛОГИКА СРАВНЕНИЯ СПЕЦИАЛЬНОСТЕЙ ================= */
+let compareList = [];
+
+function toggleCompare(event, spec) {
+    event.stopPropagation();
+
+    const idx = compareList.findIndex(item => item.code === spec.code);
+    if (idx > -1) {
+        compareList.splice(idx, 1);
+    } else {
+        if (compareList.length >= 3) {
+            alert("Max 3 specialties.");
+            return;
+        }
+        compareList.push(spec);
+    }
+    updateCompareUI();
+}
+
+function removeFromCompare(code) {
+    compareList = compareList.filter(item => item.code !== code);
+    updateCompareUI();
+}
+
+function clearCompare() {
+    compareList = [];
+    updateCompareUI();
+}
+
+function updateCompareUI() {
+    document.querySelectorAll('.compare-btn').forEach(btn => {
+        const code = btn.getAttribute('data-code');
+        const isSelected = compareList.some(item => item.code === code);
+        btn.classList.toggle('active', isSelected);
+    });
+
+    const dock = document.getElementById('compareDock');
+    const chips = document.getElementById('compareChips');
+    document.getElementById('compareCount').innerText = compareList.length;
+
+    if (compareList.length === 0) {
+        dock.classList.remove('visible');
+        return;
+    }
+
+    chips.innerHTML = compareList.map(item => `
+        <span class="compare-chip">
+            ${trQualName(item.qualification)}
+            <button onclick="removeFromCompare('${item.code}')" title="Remove">✕</button>
+        </span>
+    `).join('');
+
+    dock.classList.add('visible');
+}
+
+function openCompareModal() {
+    if (compareList.length < 2) {
+        alert("Select at least 2 specialties!");
+        return;
+    }
+
+    const dict = i18n[currentLang];
+    const keys = ["name", "qualification", "code", "grant", "price", "duration_9", "duration_11", "form", "status", "skills"];
+
+    let html = `<table class="compare-table"><tbody>`;
+    keys.forEach((key, idx) => {
+        html += `<tr><th>${dict.comp_rows[idx]}</th>`;
+        compareList.forEach(spec => {
+            let val = spec[key] || "—";
+            if (key === "name") val = `<strong>${trSpecName(val)}</strong>`;
+            else if (key === "qualification") val = trQualName(val);
+            else if (key === "duration_9" || key === "duration_11") val = trDuration(val);
+            else if (key === "form") val = trForm(val);
+            else if (key === "price") val = `<strong style="color:#fde047;">${val}</strong>`;
+            else if (key === "grant") val = val === "Есть" ? dict.badge_grant_yes : dict.badge_grant_no;
+            html += `<td>${val}</td>`;
+        });
+        html += `</tr>`;
+    });
+    html += `</tbody></table>`;
+
+    document.getElementById('compareTableBody').innerHTML = html;
+    document.getElementById('compareModal').style.display = 'flex';
+}
+
+/* ================= ЛОГИКА КАЛЬКУЛЯТОРА ПОСТУПЛЕНИЯ ================= */
+function openCalcModal() {
+    calculateAdmission();
+    document.getElementById('calcModal').style.display = 'flex';
+}
+
+function calculateAdmission() {
+    const dict = i18n[currentLang];
+    const grade = document.getElementById('calcGrade').value;
+    let gpa = parseFloat(document.getElementById('calcGpa').value);
+    if (isNaN(gpa)) gpa = 4.0;
+    if (gpa > 5.0) gpa = 5.0;
+    if (gpa < 2.0) gpa = 2.0;
+
+    const container = document.getElementById('calcResultsList');
+    container.innerHTML = allSpecialtiesData.map(spec => {
+        const rawDur = grade === '9' ? (spec.duration_9 || '—') : (spec.duration_11 || '—');
+        const duration = trDuration(rawDur);
+        const hasGrant = (spec.grant || '').toLowerCase() === 'есть';
+        const isIt = (spec.code || '').startsWith('4S06');
+
+        let badgeClass = 'chance-paid';
+        let badgeText = dict.chance_only_paid;
+
+        if (hasGrant) {
+            const thresholdHigh = isIt ? 4.4 : 4.1;
+            const thresholdMid  = isIt ? 3.8 : 3.6;
+
+            if (gpa >= thresholdHigh) {
+                badgeClass = 'chance-high';
+                badgeText = dict.chance_high;
+            } else if (gpa >= thresholdMid) {
+                badgeClass = 'chance-mid';
+                badgeText = dict.chance_mid;
+            } else {
+                badgeClass = 'chance-paid';
+                badgeText = dict.chance_paid;
+            }
+        }
+
+        return `
+            <div class="calc-result-item">
+                <div>
+                    <div style="font-weight:700; font-size:14px;">${trQualName(spec.qualification)}</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
+                        ${trSpecName(spec.name)} • <strong>${duration}</strong> • <span style="color:#fde047; font-weight:700;">${spec.price || '380 000 ₸'}</span>
+                    </div>
+                </div>
+                <span class="badge ${badgeClass}" style="white-space:nowrap;">${badgeText}</span>
+            </div>
+        `;
+    }).join('');
+}
+</script>
+
+</body>
+</html>
